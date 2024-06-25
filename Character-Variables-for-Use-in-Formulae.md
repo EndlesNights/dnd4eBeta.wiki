@@ -1,4 +1,3 @@
-<h1>Variables</h1>
 <p>The following values can be used in various rolls, most are applicable to the various formula fields in powers and apply based on the power itself, or refer to the weapon that the power is using.</p>
 <p>Those related directly to an actor can also be used in effects.</p>
 <table>
@@ -179,3 +178,9 @@
         </tr>
     </tbody>
 </table>
+
+<h2>Custom Variables</h2>
+<p>It is possible to create a custom <code>@variable</code> that can be referenced in powers attack and damage rolls and other roll formula.</p>
+<p>To do this create an effect with a change that begins with @, so <code>@MyCoolBonus</code></p>
+<p>Note if using auto complete for inline properties you will need to close the auto-complete dialog.</p>
+<p>You can then reference <code>@MyCoolBonus</code> in powers and in custom power/weapon effects (see @UUID[Compendium.dnd4e.manual.JournalEntry.VLRhDKYMBtS0MrJa]{Effects}), you cannot reference these variables in standard effects that modify an actors stats.</p>
