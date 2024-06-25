@@ -183,4 +183,4 @@
 <p>It is possible to create a custom <code>@variable</code> that can be referenced in powers attack and damage rolls and other roll formula.</p>
 <p>To do this create an effect with a change that begins with @, so <code>@MyCoolBonus</code></p>
 <p>Note if using auto complete for inline properties you will need to close the auto-complete dialog.</p>
-<p>You can then reference <code>@MyCoolBonus</code> in powers and in custom power/weapon effects (see @UUID[Compendium.dnd4e.manual.JournalEntry.VLRhDKYMBtS0MrJa]{Effects}), you cannot reference these variables in standard effects that modify an actors stats.</p>
+<p>You can then reference <code>@MyCoolBonus</code> in powers and in custom power/weapon effects (see @UUID[Compendium.dnd4e.manual.JournalEntry.VLRhDKYMBtS0MrJa]{Effects}). Not that you *cannot* reference these variables in standard effects that modify an actor's stats, because they are only recognised in the 4e-specific handler code used for power/weapon effects.</p>
