@@ -28,7 +28,7 @@ The basics of standard modifiers are:
 * They *do not* understand 4e bonus types or stacking rules.
 * They *cannot* use custom variables.
 
-Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. Bonus types and change modes are discussed in more detail below.
+Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. <a href="#bonus-typing">Bonus types</a> and <a href="#change-mode-and-priority">change modes</a> are discussed in more detail below.
 
 <h3>Valid Attributes and Keys</h3>
 <table>
