@@ -10,11 +10,11 @@
 <h2>Quick rolls</h2>
 <p>If you hold shift, ctrl or alt when clicking the “attack roll” or “damage roll” button, it will just make the roll for you, without popping up the circumstance modifier window.</p>
 <h2>Multi-Target Powers</h2>
-<p>If your power can target multiple enemies, make sure you target them first using either the Select Targets selection box, double-right-clicking, or mousing over the token & pressing the 'T' key and selecting the target option on them. (<em>Note:</em> you must Target the tokens. Merely selecting them is not sufficient).</p>
-<p>The Easy Target Module can help with with targeting everything in your AOE templates. (See @Compendium[dnd4e.manual.pSOFSTYYchdZ0rZB]{Module Integrations})</p>
+<p>If your power can target multiple enemies, make sure you target them first using either the Select Targets selection box, double-right-clicking, or mousing over the token and pressing the 'T' key and selecting the target option on them. (<em>Note:</em> you must Target the tokens. Merely selecting them is not sufficient).</p>
+<p>The Easy Target Module can help with with targeting everything in your AOE templates. (See [https://github.com/EndlesNights/dnd4eBeta/wiki/Module-Integrations#easy-target](Module Integrations))</p>
 <p>When you roll to attack, you will automatically get one attack for each target. Via the attack roll dialog you can opt to either have all of them use the same situational modifiers or select individual modifiers for each one. (the @bonus is shared between all of them)</p>
 <h2>Taking Damage</h2>
-<p>If you right click on a damage result whilst having a token you control selected. (<em>Note:</em> selected, not targeted) you will get a little dropdown to apply that result as damage:</p>
+<p>If you right click on a damage result whilst having a token you control selected. (<em>Note:</em> *selected*, not *targeted*) you will get a little dropdown to apply that result as damage:</p>
 <table>
     <thead>
         <tr>
