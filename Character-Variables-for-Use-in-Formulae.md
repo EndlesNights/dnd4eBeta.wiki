@@ -3,7 +3,7 @@
 <table>
     <thead>
         <tr>
-            <th style="max-width:20%">Variable</th>
+            <th>Variable</th>
             <th>What is it?</th>
         </tr>
     </thead>
