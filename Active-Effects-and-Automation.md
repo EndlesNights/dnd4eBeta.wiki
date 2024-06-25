@@ -28,11 +28,7 @@ The basics of standard modifiers are:
 * They *do not* understand 4e bonus types or stacking rules.
 * They *cannot* use custom variables.
 
-Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. (see "Change Mode and Priority" below for more details.) However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode.
-
-To compensate for this, the 4e system provides bonus types appended to most available attribute keys. In the table below, these have the text <code>​[bonustype]</code> in their key. By using one of these, you can target a specific bonus type for that attribute (for example, "feat") and combine this with the right change mode ("upgrade" for most bonus types, or "add" for untyped bonuses) to create effects that stack correctly by 4e rules. 
-
-Currently, intended bonus keys are <code>​feat</code>, <code>​race</code>, <code>​item</code>, <code>​class</code>, <code>​power</code>, <code>​armour</code>, <code>​enhance</code>, <code>​shield</code> and <code>​untyped</code>. If you want to get fancy, arbitrary bonus types should work in most cases, but are in no way "supported".
+Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. Bonus types and change modes are discussed in more detail below.
 
 <h3>Valid Attributes and Keys</h3>
 <table>
@@ -226,9 +222,17 @@ Currently, intended bonus keys are <code>​feat</code>, <code>​race</code>, <
     </tfoot>
 </table>
 
+<h3>Bonus Typing</h3>
+
+As previously mentioned, keys including <code>​[bonustype]</code> above can specify 4e bonus types. You can use this to target a specific bonus type for that attribute (for example, "feat") and combine it with the right change mode ("upgrade" for most bonus types, or "add" for untyped bonuses) to create effects that stack correctly by 4e rules. 
+
+Currently, intended bonus keys are <code>​feat</code>, <code>​race</code>, <code>​item</code>, <code>​class</code>, <code>​power</code>, <code>​armour</code>, <code>​enhance</code>, <code>​shield</code> and <code>​untyped</code>. If you want to get fancy, arbitrary bonus types should work in most cases, but are in no way "supported".
+
+Sometimes you might wish to apply a modifier to the final value *after* all bonus types are applied—common for untyped effects that override a value entirely (eg., "Immobilised" setting speed to 0) or reduce/increase it to a specific value (eg. "Slowed" capping speed at 2). In this case, you can forgo using a bonus type, and instead use the key for the final value, usually <code>value</code>.
+
 <h3>Change Mode and Priority</h3>
 
-As previously mentioned, standard Foundry modifiers don't understand 4e bonus stacking rules, but you <em>can</em> use the "change mode" setting to create the correct behaviour for many bonuses/penalties. For example, using the "upgrade" mode allows you to create the correct "highest only" behaviour for most typed bonuses, and for damage resistance values.
+Standard Foundry modifiers don't understand 4e bonus stacking rules, but you <em>can</em> use the "change mode" setting to create the correct behaviour for many bonuses/penalties. For example, using the "upgrade" mode allows you to create the correct "highest only" behaviour for most typed bonuses, and for damage resistance values.
 
 However, sometimes you will need one modifier to take precedence over another. For example, if you have a "reduce resistance by 5" effect, you will need it to be applied <em>after</em> any effects using the "upgrade" mode. In this case, you can enter a value in the "Priority" field for the modifier.
 
