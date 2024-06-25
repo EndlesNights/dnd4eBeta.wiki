@@ -221,7 +221,7 @@ Currently, intended bonus keys are <code>​feat</code>, <code>​race</code>, <
             <td colspan="3"><strong>*Bonus HP Warning:</strong> If you have an effect that modifies these with an ADD, it will repeatedly apply itself if you open and edit the misc bonus hit points via the Hit points Dialog on the sheet. We suggest you either process your hit point bonus using an effect, or by manually entering in the sheet, not both!</td>
         </tr>
         <tr>
-            <td colspan="3"><strong>**Damage types:</strong> See @UUID[.L7LiUgL6CQFFnbAv#damage-types-(weapon-and-power)]{Damage Types (Weapon and Power)} for available damage types. You can also enter <code>ongoing</code> for ongoing damage, a special "type" that applies specifically to damage using the ongoing damage automation feature.</td>
+            <td colspan="3"><strong>**Damage types:</strong> See below for <a href="#suitable-properties---weapon-and-power">a list of Damage Types</a>. You can also enter <code>ongoing</code> for ongoing damage, a special "type" that applies specifically to damage using the ongoing damage automation feature.</td>
         </tr>
     </tfoot>
 </table>
@@ -618,7 +618,7 @@ There is a system configuration option that you can enable where the effect appl
 </table>
 
 <table>
-	<caption>Range and Area</caption>
+    <caption>Range and Area</caption>
     <thead>
         <tr>
             <th>Modifier Key</th>
@@ -671,7 +671,7 @@ There is a system configuration option that you can enable where the effect appl
 
 <h3>Suitable Properties - Weapon</h3>
 <table>
-	<caption>Weapon Group</caption>
+    <caption>Weapon Group</caption>
     <thead>
         <tr>
             <th>Modifier Key</th>
@@ -755,7 +755,7 @@ There is a system configuration option that you can enable where the effect appl
 </table>
 
 <table>
-	<caption>Implement Type</caption>
+    <caption>Implement Type</caption>
     <thead>
         <tr>
             <th>Modifier Key</th>
@@ -799,7 +799,7 @@ There is a system configuration option that you can enable where the effect appl
 </table>
 
 <table>
-	<caption>Weapon Properties</caption>
+    <caption>Weapon Properties</caption>
     <thead>
         <tr>
             <th>Modifier Key</th>
@@ -892,7 +892,7 @@ If you want to create a regeneration effect, just select <code>[Regeneration]</c
 
 <h4>Config Tips</h4>
 
-* The "value" field accepts <code>@variables</code>, the same as modifier effects (see @UUID[Compendium.dnd4e.manual.JournalEntry.PuJCVdkeDHbyFpeT.JournalEntryPage.UteMJPMuW11OAKWl]{Possible Variables in Formulae}). <strong>However—</strong>Keep in mind that variables reference values on the actor who<em> receives</em> the effect, not the actor who <em>inflicts</em> the effect. If you're making a power that applies ongoing damage/regen to another creature, you will probably still need to enter the actual number.
+* The "value" field accepts <code>@variables</code>, the same as modifier effects (see <a href="https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae">Character Variables for Use in Formulae</a>). <strong>However—</strong>Keep in mind that variables reference values on the actor who<em> receives</em> the effect, not the actor who <em>inflicts</em> the effect. If you're making a power that applies ongoing damage/regen to another creature, you will probably still need to enter the actual number.
 * You can select multiple damage types from the list using <strong>ctrl+click</strong> or <strong>cmd+click</strong> (depending on your computer/OS).
 * Note that this creates <em>one</em> ongoing damage instance with <em>multiple damage types</em>. If you need two ongoing damage instances, each with a different type, you should instead add a second damage entry to the list.
 
