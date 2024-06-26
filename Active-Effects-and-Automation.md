@@ -4,11 +4,11 @@ In simple terms, an Active Effect lets you create a list of modifications, which
 
 * <strong>Example:</strong> Steve, The Example Character has a whole set of example effects adding bonuses to account for his class, race and feat selection.
 
-**It is entirely possible to ignore Active Effects entirely.** The sheet has ways you can manually enter bonuses with full text descriptions for all of your characters attributes and power and weapon effects can be replaced by adding the relevant bonus to the power or weapon formula.
-
 You can also create Active Effects on powers, allowing them to be applied when the power is used. When you do this, you can also select which creatures should be affected, and set a duration so the effect is removed automatically based on turns passing, or on a saving throw. Using Active Effects in this way you can create a wide range of temporary bonuses and penalties that are so common in 4e powers.
 
-Active Effects are a powerful tool, but are quite technical and are not always obvious. They give most of their benefit in automating shared bonuses (so our examples use them to automate character bonuses that you get from various classes and races, so you only need to add that pack to your character and are ready to go) and temporary bonuses/penalties that are used frequently during play.
+If you're mostly interested in permanent/passive bonuses, **it is entirely possible to ignore Active Effects entirely.** The sheet has ways you can manually enter bonuses with full text descriptions for all of your character's attributes, and power/weapon effects can be replaced by adding the relevant bonus to the power or weapon formula.
+
+Active Effects are a powerful tool, but are quite technical and are not always obvious; once you start getting into them, you may be in for a lot of work. And by virtue of 4e system licensing, we can't provide the vast majority of game elements, including their pre-programmed effects. Active Effects give most of their benefit in automating common bonuses, and temporary bonuses/penalties that are used frequently during play, so if you have little use for these things you may wish to keep it simple by avoiding the entire subsystem.
 
 <h2>Values and Variables</h2>
 
