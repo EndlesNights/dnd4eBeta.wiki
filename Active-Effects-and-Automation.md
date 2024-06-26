@@ -1,14 +1,20 @@
-Active Effects are a powerful tool in Foundry that can be used to apply bonuses, penalties, and other changes to a creature's base attributes (see the <a href="https://foundryvtt.com/article/active-effects/">Foundry Documentation</a> for a detailed explanation). In simple terms, an Active Effect lets you create a list of modifications, which include a key (a text string referring to one of the character's attributes) and a value the system should apply to that attribute.
+Active Effects are a powerful tool in Foundry that can be used to apply bonuses, penalties, and other changes to a creature's base attributes (see the <a href="https://foundryvtt.com/article/active-effects/">Foundry Documentation</a> for a detailed explanation).
+
+In simple terms, an Active Effect lets you create a list of modifications, which include a key (a text string referring to one of the character's attributes) and a value the system should apply to that attribute. You _can_ create a Active Effect directly on a character in the Effects tab, but most often you will want to create them on a character "item" (Foundry's collective term for game elements like feats, features, and magic items). This allows you to have a permanent/passive bonus that is automatically granted to a character when the item is added to their sheet, and removed when the item is removed. (For gear, it can also be suppressed while the item is unequipped.)
 
 * <strong>Example:</strong> Steve, The Example Character has a whole set of example effects adding bonuses to account for his class, race and feat selection.
 
-These modifiers can use formulae and <code>@variables</code> that refer to the actor for their values (see <a href="https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae">Character Variables for Use in Formulae</a> for a list).
+**It is entirely possible to ignore Active Effects entirely.** The sheet has ways you can manually enter bonuses with full text descriptions for all of your characters attributes and power and weapon effects can be replaced by adding the relevant bonus to the power or weapon formula.
+
+You can also create Active Effects on powers, allowing them to be applied when the power is used. When you do this, you can also select which creatures should be affected, and set a duration so the effect is removed automatically based on turns passing, or on a saving throw. Using Active Effects in this way you can create a wide range of temporary bonuses and penalties that are so common in 4e powers.
+
+Active Effects are a powerful tool, but are quite technical and are not always obvious. They give most of their benefit in automating shared bonuses (so our examples use them to automate character bonuses that you get from various classes and races, so you only need to add that pack to your character and are ready to go) and temporary bonuses/penalties that are used frequently during play.
+
+<h2>Values and Variables</h2>
+
+Modifiers in an Active Effect can use formulae to calculate their value, including some JavaScript math functions like floor and min/max. They can also use <code>@variables</code> that refer to the actor for their values (see <a href="https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae">Character Variables for Use in Formulae</a> for a list).
 
 * <strong>Example:</strong> Steve's fighter class features uses <code>@level</code> to calculate his hit points (among others)
-
-Active Effects are a powerful tool, but are quite technical and are not always obvious. They give most of their benefit in automating shared bonuses (so our examples use them to automate character bonuses that you get from various classes and races, so you only need to add that pack to your character and are ready to go).
-
-**It is entirely possible to ignore Active Effects entirely.** The sheet has ways you can manually enter bonuses with full text descriptions for all of your characters attributes and power and weapon effects can be replaced by adding the relevant bonus to the power or weapon formula.
 
 <h2>"Standard" Versus "Custom 4E" Modifiers</h2>
 
