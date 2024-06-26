@@ -226,9 +226,9 @@ Standard modifiers can affect most of the attributes of your character, and you 
 
 As previously mentioned, keys including <code>​[bonustype]</code> above can specify 4e bonus types. You can use this to target a specific bonus type for that attribute (for example, "feat") and combine it with the right change mode ("upgrade" for most bonus types, or "add" for untyped bonuses) to create effects that stack correctly by 4e rules. 
 
-Currently, intended bonus keys are <code>​feat</code>, <code>​race</code>, <code>​item</code>, <code>​class</code>, <code>​power</code>, <code>​armour</code>, <code>​enhance</code>, <code>​shield</code> and <code>​untyped</code>. If you want to get fancy, arbitrary bonus types should work in most cases, but are in no way "supported".
+Currently, intended bonus keys are <code>​feat</code>, <code>​race</code>, <code>​item</code>, <code>​class</code>, <code>​power</code>, <code>​armour</code>, <code>​enhance</code>, <code>​shield</code> and <code>​untyped</code>. If you want to get fancy, arbitrary bonus types should also work in most cases, though they will not be supported by auto-complete.
 
-Sometimes you might wish to apply a modifier to the final value *after* all bonus types are applied—common for untyped effects that override a value entirely (eg., "Immobilised" setting speed to 0) or reduce/increase it to a specific value (eg. "Slowed" capping speed at 2). In this case, you can forgo using a bonus type, and instead use the key for the final value, usually <code>value</code>.
+<strike>Sometimes you might wish to apply a modifier to the final value *after* all bonus types are applied—common for untyped effects that override a value entirely (eg., "Immobilised" setting speed to 0) or reduce/increase it to a specific value (eg. "Slowed" capping speed at 2). In this case, you can forgo using a bonus type, and instead use the key for the final value, usually <code>value</code>.</strike> <em>(Not currently working, but stay tuned.)</em>
 
 <h3>Change Mode and Priority</h3>
 
