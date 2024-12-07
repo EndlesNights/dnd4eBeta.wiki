@@ -105,11 +105,11 @@ Provides a basic sheet summarising the party and their attributes (key stats, we
 
 <h2>Token Action HUD</h2>
 
-[https://github.com/Larkinabout/fvtt-token-action-hud-core](https://github.com/Larkinabout/fvtt-token-action-hud-core)
+[https://github.com/Larkinabout/fvtt-token-action-hud-core](https://github.com/Larkinabout/fvtt-token-action-hud-core) + [https://github.com/draconas1/token-action-hud-dnd4e](https://github.com/draconas1/token-action-hud-dnd4e)
 
 Creates a HUD bar—similar to the macro bar—with expandable categories for just about every "normal" roll you might want to make (power, skill ability checks, conditions, static feature summaries, etc). Extremely valuable if you want to play the game without constantly needing to pop open character sheets or keep them in a sidebar.
 
-* Has an inbuilt integration written by Draconas (provided in Drac’s Foundry 4E Tools, above)
+* TAH Core is installed as a base, then integrated via the system-specific module provided by Draconas (the second link above)
 * For rolling checks you can shift-click on the token action button to get a quick roll.
 * Right clicking on conditions get the condition as a big icon
 * Right clicking on powers and features gets the popup, left click rolls.
