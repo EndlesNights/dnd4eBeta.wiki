@@ -30,6 +30,12 @@ Provides a UI interface for compiling Sequences (Sequencer Module) to be automat
 * [https://www.youtube.com/watch?v=5kriFWQHLh0&ab_channel=cespinar](Example Video #1)
 * [https://cdn.discordapp.com/attachments/800019673713606717/1122318272000442438/2023-06-24_20-09-43.mp4](Example Video #2)
 
+<h2>Carousel Combat Tracker</h2>
+
+[https://foundryvtt.com/packages/combat-tracker-dock](https://foundryvtt.com/packages/combat-tracker-dock)
+
+Provides a carousel of combatants to display initiative order and critical information. Integration creates a default attribute display (Defences, Speed, Initiative mod, Max HP and Bloodied value) but you can configure your own if you prefer.
+
 <h2>Drac’s Foundry 4E Tools</h2>
 
 [https://foundryvtt.com/packages/foundry-4e-tools](https://foundryvtt.com/packages/foundry-4e-tools)
