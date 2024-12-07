@@ -217,6 +217,31 @@ Standard modifiers can affect most of the attributes of your character, and you 
             <td><code>system.​attributes.​init.​​[bonustype]</code></td>
             <td>Adds value to current Initiative value</td>
         </tr>
+        <tr>
+            <td>Global Modifiers</td>
+            <td><code>system.modifiers.attack.​[bonustype]</code></td>
+            <td>Global attack bonus</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td><code>system.modifiers.damage.​[bonustype]</code></td>
+            <td>Global damage bonus</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td><code>system.modifiers.skills.​[bonustype]</code></td>
+            <td>Global skill check bonus</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td><code>system.modifiers.defences.​[bonustype]</code></td>
+            <td>Global defence bonus</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td><code>system.details.saves.​[bonustype]</code></td>
+            <td>Global saving throw bonus</td>
+        </tr>
     </tbody>
     <tfoot>
         <tr>
@@ -347,339 +372,10 @@ They will show in formula when rolls are made as <code>@[BonusType]EffectBonus</
 
 There is a system configuration option that you can enable where the effect application will log a lot of information to the console whenever you roll attack or damage so you can debug why a value is being applied (or not).
 
-<h3>Suitable Properties - Weapon and Power</h3>
+<h3>Suitable Properties - Weapon/Implement</h3>
 
-<table>
-	<caption>Damage Type</caption>
-    <thead>
-        <tr>
-            <th>Modifier Key</th>
-            <th>Damage Type</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>damage</td>
-            <td>Damage (resist all damage for resistances, irresistible damage for powers)</td>
-        </tr>
-        <tr>
-            <td>acid</td>
-            <td>Acid</td>
-        </tr>
-        <tr>
-            <td>cold</td>
-            <td>Cold</td>
-        </tr>
-        <tr>
-            <td>fire</td>
-            <td>Fire</td>
-        </tr>
-        <tr>
-            <td>force</td>
-            <td>Force</td>
-        </tr>
-        <tr>
-            <td>lightning</td>
-            <td>Lightning</td>
-        </tr>
-        <tr>
-            <td>necrotic</td>
-            <td>Necrotic</td>
-        </tr>
-        <tr>
-            <td>physical</td>
-            <td>Physical</td>
-        </tr>
-        <tr>
-            <td>poison</td>
-            <td>Poison</td>
-        </tr>
-        <tr>
-            <td>psychic</td>
-            <td>Psychic</td>
-        </tr>
-        <tr>
-            <td>radiant</td>
-            <td>Radiant</td>
-        </tr>
-        <tr>
-            <td>thunder</td>
-            <td>Thunder</td>
-        </tr>
-    </tbody>
-</table>
+The properties below are used for modifiers targeting <code>weapon</code>-based keys.
 
-<h3>Suitable Properties - Powers</h3>
-
-<table>
-<caption>Power Sources</caption>
-    <thead>
-        <tr>
-            <th>Modifier Key</th>
-            <th>Power Source</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>arcane</td>
-            <td>Arcane</td>
-        </tr>
-        <tr>
-            <td>divine</td>
-            <td>Divine</td>
-        </tr>
-        <tr>
-            <td>Elemental</td>
-            <td>Elemental</td>
-        </tr>
-        <tr>
-            <td>ki</td>
-            <td>Ki</td>
-        </tr>
-        <tr>
-            <td>martial</td>
-            <td>Martial</td>
-        </tr>
-        <tr>
-            <td>primal</td>
-            <td>Primal</td>
-        </tr>
-        <tr>
-            <td>psionic</td>
-            <td>Psionic</td>
-        </tr>
-        <tr>
-            <td>shadow</td>
-            <td>Shadow</td>
-        </tr>
-    </tbody>
-</table>
-
-<table>
-<caption>General Power Keywords</caption>
-    <thead>
-        <tr>
-            <th>Modifier Key</th>
-            <th>Power Keyword</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>augmentable</td>
-            <td>Augmentable</td>
-        </tr>
-        <tr>
-            <td>aura</td>
-            <td>Aura</td>
-        </tr>
-        <tr>
-            <td>beast</td>
-            <td>Beast</td>
-        </tr>
-        <tr>
-            <td>beastForm</td>
-            <td>Beast Form</td>
-        </tr>
-        <tr>
-            <td>channelDiv</td>
-            <td>Channel Divinity</td>
-        </tr>
-        <tr>
-            <td>charm</td>
-            <td>Charm</td>
-        </tr>
-        <tr>
-            <td>conjuration</td>
-            <td>Conjuration</td>
-        </tr>
-        <tr>
-            <td>disease</td>
-            <td>Disease</td>
-        </tr>
-        <tr>
-            <td>elemental</td>
-            <td>Elemental</td>
-        </tr>
-        <tr>
-            <td>enchantment</td>
-            <td>Enchantment</td>
-        </tr>
-        <tr>
-            <td>evocation</td>
-            <td>Evocation</td>
-        </tr>
-        <tr>
-            <td>fear</td>
-            <td>Fear</td>
-        </tr>
-        <tr>
-            <td>fullDis</td>
-            <td>Full Discipline</td>
-        </tr>
-        <tr>
-            <td>gaze</td>
-            <td>Gaze</td>
-        </tr>
-        <tr>
-            <td>healing</td>
-            <td>Healing</td>
-        </tr>
-        <tr>
-            <td>illusion</td>
-            <td>Illusion</td>
-        </tr>
-        <tr>
-            <td>invigorating</td>
-            <td>Invigorating</td>
-        </tr>
-        <tr>
-            <td>mount</td>
-            <td>Mount</td>
-        </tr>
-        <tr>
-            <td>necro</td>
-            <td>Necromancy</td>
-        </tr>
-        <tr>
-            <td>nether</td>
-            <td>Nethermancy</td>
-        </tr>
-        <tr>
-            <td>poison</td>
-            <td>Poison</td>
-        </tr>
-        <tr>
-            <td>polymorph</td>
-            <td>Polymorph</td>
-        </tr>
-        <tr>
-            <td>rage</td>
-            <td>Rage</td>
-        </tr>
-        <tr>
-            <td>rattling</td>
-            <td>Rattling</td>
-        </tr>
-        <tr>
-            <td>reliable</td>
-            <td>Reliable</td>
-        </tr>
-        <tr>
-            <td>runic</td>
-            <td>Runic</td>
-        </tr>
-        <tr>
-            <td>sleep</td>
-            <td>Sleep</td>
-        </tr>
-        <tr>
-            <td>spirit</td>
-            <td>Spirit</td>
-        </tr>
-        <tr>
-            <td>stance</td>
-            <td>Stance</td>
-        </tr>
-        <tr>
-            <td>summoning</td>
-            <td>Summoning</td>
-        </tr>
-        <tr>
-            <td>teleportation</td>
-            <td>Teleportation</td>
-        </tr>
-        <tr>
-            <td>transmutation</td>
-            <td>Transmutation</td>
-        </tr>
-        <tr>
-            <td>zone</td>
-            <td>Zone</td>
-        </tr>
-    </tbody>
-</table>
-
-<table>
-	<caption>Required Tool</caption>
-    <thead>
-        <tr>
-            <th>Modifier Key</th>
-            <th>Power Tool</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>meleeWeapon</td>
-            <td>Melee Weapon</td>
-        </tr>
-        <tr>
-            <td>rangedWeapon</td>
-            <td>Ranged Weapon</td>
-        </tr>
-        <tr>
-            <td>usesImplement</td>
-            <td>Implement</td>
-        </tr>
-        <tr>
-            <td>weapon</td>
-            <td>Melee Weapon or Ranged Weapon</td>
-        </tr>
-    </tbody>
-</table>
-
-<table>
-    <caption>Range and Area</caption>
-    <thead>
-        <tr>
-            <th>Modifier Key</th>
-            <th>Power Range/Area</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>area</td>
-            <td>Area Burst, Area Blast, or Area Wall</td>
-        </tr>
-        <tr>
-            <td>areaBlast</td>
-            <td>Area Blast</td>
-        </tr>
-        <tr>
-            <td>areaBurst</td>
-            <td>Area Burst</td>
-        </tr>
-        <tr>
-            <td>blast</td>
-            <td>Close Blast or Area Blast</td>
-        </tr>
-        <tr>
-            <td>burst</td>
-            <td>Close Burst or Area Burst</td>
-        </tr>
-        <tr>
-            <td>close</td>
-            <td>Close Burst or Close Blast</td>
-        </tr>
-        <tr>
-            <td>closeBlast</td>
-            <td>Close Blast</td>
-        </tr>
-        <tr>
-            <td>closeBurst</td>
-            <td>Close Burst</td>
-        </tr>
-        <tr>
-            <td>melee</td>
-            <td>Melee, Melee Weapon, Reach, or Touch</td>
-        </tr>
-        <tr>
-            <td>ranged</td>
-            <td>Ranged or Ranged Weapon</td>
-        </tr>
-    </tbody>
-</table>
-
-<h3>Suitable Properties - Weapon</h3>
 <table>
     <caption>Weapon Group</caption>
     <thead>
@@ -690,75 +386,75 @@ There is a system configuration option that you can enable where the effect appl
     </thead>
     <tbody>
         <tr>
-            <td>axe</td>
+            <td><code>axe</code></td>
             <td>Axe</td>
         </tr>
         <tr>
-            <td>blowgun</td>
+            <td><code>blowgun</code></td>
             <td>Blowgun</td>
         </tr>
         <tr>
-            <td>bow</td>
+            <td><code>bow</code></td>
             <td>Bow</td>
         </tr>
         <tr>
-            <td>cbow</td>
+            <td><code>cbow</code></td>
             <td>Cross Bow</td>
         </tr>
         <tr>
-            <td>dragon</td>
+            <td><code>dragon</code></td>
             <td>Dragon Shard</td>
         </tr>
         <tr>
-            <td>flail</td>
+            <td><code>flail</code></td>
             <td>Flail</td>
         </tr>
         <tr>
-            <td>garrote</td>
+            <td><code>garrote</code></td>
             <td>Garrote</td>
         </tr>
         <tr>
-            <td>ham</td>
+            <td><code>ham</code></td>
             <td>Hammer</td>
         </tr>
         <tr>
-            <td>bladeH</td>
+            <td><code>bladeH</code></td>
             <td>Heavy Blade</td>
         </tr>
         <tr>
-            <td>bladeL</td>
+            <td><code>bladeL</code></td>
             <td>Light Blade</td>
         </tr>
         <tr>
-            <td>mace</td>
+            <td><code>mace</code></td>
             <td>Mace</td>
         </tr>
         <tr>
-            <td>pik</td>
+            <td><code>pik</code></td>
             <td>Pick</td>
         </tr>
         <tr>
-            <td>pole</td>
+            <td><code>pole</code></td>
             <td>Polearm</td>
         </tr>
         <tr>
-            <td>sling</td>
+            <td><code>sling</code></td>
             <td>Sling</td>
         </tr>
         <tr>
-            <td>spear</td>
+            <td><code>spear</code></td>
             <td>Spear</td>
         </tr>
         <tr>
-            <td>staff</td>
+            <td><code>staff</code></td>
             <td>Staff</td>
         </tr>
         <tr>
-            <td>unarm</td>
+            <td><code>unarm</code></td>
             <td>Unarmed</td>
         </tr>
         <tr>
-            <td>whip</td>
+            <td><code>whip</code></td>
             <td>Whip</td>
         </tr>
     </tbody>
@@ -774,35 +470,35 @@ There is a system configuration option that you can enable where the effect appl
     </thead>
     <tbody>
         <tr>
-            <td>holyS</td>
+            <td><code>holyS</code></td>
             <td>Holy Symbol</td>
         </tr>
         <tr>
-            <td>ki</td>
+            <td><code>ki</code></td>
             <td>Ki Focus</td>
         </tr>
         <tr>
-            <td>orb</td>
+            <td><code>orb</code></td>
             <td>Orb</td>
         </tr>
         <tr>
-            <td>rod</td>
+            <td><code>rod</code></td>
             <td>Rod</td>
         </tr>
         <tr>
-            <td>staff</td>
+            <td><code>staff</code></td>
             <td>Staff</td>
         </tr>
         <tr>
-            <td>tome</td>
+            <td><code>tome</code></td>
             <td>Tome</td>
         </tr>
         <tr>
-            <td>totem</td>
+            <td><code>totem</code></td>
             <td>Totem</td>
         </tr>
         <tr>
-            <td>wand</td>
+            <td><code>wand</code></td>
             <td>Wand</td>
         </tr>
     </tbody>
@@ -818,72 +514,467 @@ There is a system configuration option that you can enable where the effect appl
     </thead>
     <tbody>
         <tr>
-            <td>amm</td>
+            <td><code>amm</code></td>
             <td>Ammunition</td>
         </tr>
         <tr>
-            <td>bru</td>
+            <td><code>bru</code></td>
             <td>Brutal</td>
         </tr>
         <tr>
-            <td>def</td>
+            <td><code>def</code></td>
             <td>Defensive</td>
         </tr>
         <tr>
-            <td>hic</td>
+            <td><code>hic</code></td>
             <td>High Crit</td>
         </tr>
         <tr>
-            <td>imp</td>
+            <td><code>imp</code></td>
             <td>Implement</td>
         </tr>
         <tr>
-            <td>lof</td>
+            <td><code>lof</code></td>
             <td>Load Free</td>
         </tr>
         <tr>
-            <td>lom</td>
+            <td><code>lom</code></td>
             <td>Load Minor</td>
         </tr>
         <tr>
-            <td>off</td>
+            <td><code>off</code></td>
             <td>Offhand</td>
         </tr>
         <tr>
-            <td>one</td>
+            <td><code>one</code></td>
             <td>One-handed</td>
         </tr>
         <tr>
-            <td>rch</td>
+            <td><code>rch</code></td>
             <td>Reach</td>
         </tr>
         <tr>
-            <td>rel</td>
+            <td><code>rel</code></td>
             <td>Reload</td>
         </tr>
         <tr>
-            <td>sml</td>
+            <td><code>sml</code></td>
             <td>Small</td>
         </tr>
         <tr>
-            <td>spc</td>
+            <td><code>spc</code></td>
             <td>Special</td>
         </tr>
         <tr>
-            <td>thv</td>
+            <td><code>thv</code></td>
             <td>Heavy Thrown</td>
         </tr>
         <tr>
-            <td>tlg</td>
+            <td><code>tlg</code></td>
             <td>Light Thrown</td>
         </tr>
         <tr>
-            <td>two</td>
+            <td><code>two</code></td>
             <td>Two-Handed</td>
         </tr>
         <tr>
-            <td>ver</td>
+            <td><code>ver</code></td>
             <td>Versatile</td>
+        </tr>
+    </tbody>
+</table>
+
+<table>
+    <caption>Other Attributes</caption>
+    <thead>
+        <tr>
+            <th>Modifier Key</th>
+            <th>Attribute</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>imp</code></td>
+            <td>Implement</td>
+            <td>Matches anything that has the primary type of implement OR has the implement tag</td>
+        </tr>
+        <tr>
+            <td><code>one</code></td>
+            <td>One-handed</td>
+            <td>Matches any weapon (does not have the primary type of implement) that lacks the two-handed property. This includes versatile weapons, regardless of grip.</td>
+        </tr>
+        <tr>
+            <td><code>proficient</code></td>
+            <td>Proficient use</td>
+            <td>Matches any weapon (for weapon powers) or implement (for implement powers) with which the user is proficient</td>
+        </tr>
+        <tr>
+            <td><code>spc</code></td>
+            <td>Special</td>
+            <td>Matches anything with the "special" tag</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Suitable Properties - Power</h3>
+
+The properties below are used for modifiers targeting <code>power</code>-based keys.
+
+<table>
+<caption>Power Sources</caption>
+    <thead>
+        <tr>
+            <th>Modifier Key</th>
+            <th>Power Source</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>arcane</code></td>
+            <td>Arcane</td>
+        </tr>
+        <tr>
+            <td><code>divine</code></td>
+            <td>Divine</td>
+        </tr>
+        <tr>
+            <td><code>elemental</code></td>
+            <td>Elemental</td>
+        </tr>
+        <tr>
+            <td><code>ki</code></td>
+            <td>Ki</td>
+        </tr>
+        <tr>
+            <td><code>martial</code></td>
+            <td>Martial</td>
+        </tr>
+        <tr>
+            <td><code>primal</code></td>
+            <td>Primal</td>
+        </tr>
+        <tr>
+            <td><code>psionic</code></td>
+            <td>Psionic</td>
+        </tr>
+        <tr>
+            <td><code>shadow</code></td>
+            <td>Shadow</td>
+        </tr>
+    </tbody>
+</table>
+
+<table>
+<caption>General Power Keywords</caption>
+    <thead>
+        <tr>
+            <th>Modifier Key</th>
+            <th>Power Keyword</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>augmentable</code></td>
+            <td>Augmentable</td>
+        </tr>
+        <tr>
+            <td><code>aura</code></td>
+            <td>Aura</td>
+        </tr>
+        <tr>
+            <td><code>beast</code></td>
+            <td>Beast</td>
+        </tr>
+        <tr>
+            <td><code>beastForm</code></td>
+            <td>Beast Form</td>
+        </tr>
+        <tr>
+            <td><code>channelDiv</code></td>
+            <td>Channel Divinity</td>
+        </tr>
+        <tr>
+            <td><code>charm</code></td>
+            <td>Charm</td>
+        </tr>
+        <tr>
+            <td><code>conjuration</code></td>
+            <td>Conjuration</td>
+        </tr>
+        <tr>
+            <td><code>disease</code></td>
+            <td>Disease</td>
+        </tr>
+        <tr>
+            <td><code>elemental</code></td>
+            <td>Elemental</td>
+        </tr>
+        <tr>
+            <td><code>enchantment</code></td>
+            <td>Enchantment</td>
+        </tr>
+        <tr>
+            <td><code>evocation</code></td>
+            <td>Evocation</td>
+        </tr>
+        <tr>
+            <td><code>fear</code></td>
+            <td>Fear</td>
+        </tr>
+        <tr>
+            <td><code>fullDis</code></td>
+            <td>Full Discipline</td>
+        </tr>
+        <tr>
+            <td><code>gaze</code></td>
+            <td>Gaze</td>
+        </tr>
+        <tr>
+            <td><code>healing</code></td>
+            <td>Healing</td>
+        </tr>
+        <tr>
+            <td><code>illusion</code></td>
+            <td>Illusion</td>
+        </tr>
+        <tr>
+            <td><code>invigorating</code></td>
+            <td>Invigorating</td>
+        </tr>
+        <tr>
+            <td><code>mount</code></td>
+            <td>Mount</td>
+        </tr>
+        <tr>
+            <td><code>necro</code></td>
+            <td>Necromancy</td>
+        </tr>
+        <tr>
+            <td><code>nether</code></td>
+            <td>Nethermancy</td>
+        </tr>
+        <tr>
+            <td><code>poison</code></td>
+            <td>Poison</td>
+        </tr>
+        <tr>
+            <td><code>polymorph</code></td>
+            <td>Polymorph</td>
+        </tr>
+        <tr>
+            <td><code>rage</code></td>
+            <td>Rage</td>
+        </tr>
+        <tr>
+            <td><code>rattling</code></td>
+            <td>Rattling</td>
+        </tr>
+        <tr>
+            <td><code>reliable</code></td>
+            <td>Reliable</td>
+        </tr>
+        <tr>
+            <td><code>runic</code></td>
+            <td>Runic</td>
+        </tr>
+        <tr>
+            <td><code>sleep</code></td>
+            <td>Sleep</td>
+        </tr>
+        <tr>
+            <td><code>spirit</code></td>
+            <td>Spirit</td>
+        </tr>
+        <tr>
+            <td><code>stance</code></td>
+            <td>Stance</td>
+        </tr>
+        <tr>
+            <td><code>summoning</code></td>
+            <td>Summoning</td>
+        </tr>
+        <tr>
+            <td><code>teleportation</code></td>
+            <td>Teleportation</td>
+        </tr>
+        <tr>
+            <td><code>transmutation</code></td>
+            <td>Transmutation</td>
+        </tr>
+        <tr>
+            <td><code>zone</code></td>
+            <td>Zone</td>
+        </tr>
+    </tbody>
+</table>
+
+<table>
+	<caption>Required Tool</caption>
+    <thead>
+        <tr>
+            <th>Modifier Key</th>
+            <th>Power Tool</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>meleeWeapon</code></td>
+            <td>Melee Weapon</td>
+        </tr>
+        <tr>
+            <td><code>rangedWeapon</code></td>
+            <td>Ranged Weapon</td>
+        </tr>
+        <tr>
+            <td><code>usesImplement</code></td>
+            <td>Implement</td>
+        </tr>
+        <tr>
+            <td><code>weapon</code></td>
+            <td>Melee Weapon or Ranged Weapon</td>
+        </tr>
+    </tbody>
+</table>
+
+<table>
+    <caption>Range and Area</caption>
+    <thead>
+        <tr>
+            <th>Modifier Key</th>
+            <th>Power Range/Area</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>area</code></td>
+            <td>Area Burst, Area Blast, or Area Wall</td>
+        </tr>
+        <tr>
+            <td><code>areaBlast</code></td>
+            <td>Area Blast</td>
+        </tr>
+        <tr>
+            <td><code>areaBurst</code></td>
+            <td>Area Burst</td>
+        </tr>
+        <tr>
+            <td><code>blast</code></td>
+            <td>Close Blast or Area Blast</td>
+        </tr>
+        <tr>
+            <td><code>burst</code></td>
+            <td>Close Burst or Area Burst</td>
+        </tr>
+        <tr>
+            <td><code>close</code></td>
+            <td>Close Burst or Close Blast</td>
+        </tr>
+        <tr>
+            <td><code>closeBlast</code></td>
+            <td>Close Blast</td>
+        </tr>
+        <tr>
+            <td><code>closeBurst</code></td>
+            <td>Close Burst</td>
+        </tr>
+        <tr>
+            <td><code>melee</code></td>
+            <td>Melee, Melee Weapon, Reach, or Touch</td>
+        </tr>
+        <tr>
+            <td><code>ranged</code></td>
+            <td>Ranged or Ranged Weapon</td>
+        </tr>
+    </tbody>
+</table>
+
+<table>
+    <caption>Other Attributes</caption>
+    <thead>
+        <tr>
+            <th>Modifier Key</th>
+            <th>Attribute</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>basic</code></td>
+            <td>Basic Attack</td>
+        </tr>
+        <tr>
+            <td><code>mBasic</code></td>
+            <td>Melee Basic Attack</td>
+        </tr>
+        <tr>
+            <td><code>rBasic</code></td>
+            <td>Ranged Basic Attack</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Damage Type Keys</h2>
+
+These damage type keys are suitable for both <code>weapon</code> and <code>power</code> custom modifiers, as well as resistance/vulnerability in standard Foundry modifiers.
+
+Note that the <code>damage</code> key has very specific behaviour. When used in resistances it corresponds to Resist All, so it will override any typed resistance/vulnerability with a less significant value. When used as a damage type it counts as "super" damage, that can only be resisted by Resist All. In either case, it <strong>does not</strong> correspond to 4e untyped damage, which should instead be classified as "physical".
+
+<table>
+	<caption>Damage Type</caption>
+    <thead>
+        <tr>
+            <th>Modifier Key</th>
+            <th>Damage Type</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>damage</code></td>
+            <td>Damage (resist all damage for resistances, irresistible damage for powers)</td>
+        </tr>
+        <tr>
+            <td><code>acid</code></td>
+            <td>Acid</td>
+        </tr>
+        <tr>
+            <td><code>cold</code></td>
+            <td>Cold</td>
+        </tr>
+        <tr>
+            <td><code>fire</code></td>
+            <td>Fire</td>
+        </tr>
+        <tr>
+            <td><code>force</code></td>
+            <td>Force</td>
+        </tr>
+        <tr>
+            <td><code>lightning</code></td>
+            <td>Lightning</td>
+        </tr>
+        <tr>
+            <td><code>necrotic</code></td>
+            <td>Necrotic</td>
+        </tr>
+        <tr>
+            <td><code>physical</code></td>
+            <td>Physical</td>
+        </tr>
+        <tr>
+            <td><code>poison</code></td>
+            <td>Poison</td>
+        </tr>
+        <tr>
+            <td><code>psychic</code></td>
+            <td>Psychic</td>
+        </tr>
+        <tr>
+            <td><code>radiant</code></td>
+            <td>Radiant</td>
+        </tr>
+        <tr>
+            <td><code>thunder</code></td>
+            <td>Thunder</td>
         </tr>
     </tbody>
 </table>
