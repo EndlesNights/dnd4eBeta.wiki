@@ -210,7 +210,7 @@ Standard modifiers can affect most of the attributes of your character, and you 
         <tr>
             <td>Vulnerabilities</td>
             <td><code>system.​resistances.​[type].vuln</code></td>
-            <td>Vulnerability to the specified damage type**</td>
+            <td>Vulnerability to the specified damage type**<br />Expressed as a negative number; should typically use Downgrade change mode</td>
         </tr>
         <tr>
             <td>Initiative</td>
