@@ -36,6 +36,8 @@ The basics of standard modifiers are:
 
 Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. <a href="#bonus-typing">Bonus types</a> and <a href="#change-mode-and-priority">change modes</a> are discussed in more detail below.
 
+⚠️<strong>BEWARE of copying & pasting keys from this wiki!</strong> For some bizarre reason GitHub's text editor seems to insert invisible characters at the periods, which makes the keys unrecognisable. If you run into this issue, try deleting and replacing the periods (or just use Inline Autocomplete, it's much easier!).
+
 <h3>Valid Attributes and Keys</h3>
 <table>
 <caption>Attributes for Standard Foundry Effects</caption>
