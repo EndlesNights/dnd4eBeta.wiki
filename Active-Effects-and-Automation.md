@@ -34,7 +34,7 @@ The basics of standard modifiers are:
 * They *do not* understand 4e bonus types or stacking rules.
 * They *cannot* use custom variables.
 
-Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. <a href="#bonus-typing">Bonus types</a> and <a href="#change-mode-and-priority">change modes</a> are discussed in more detail below.
+Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>[bonustype]</code> in the table. <a href="#bonus-typing">Bonus types</a> and <a href="#change-mode-and-priority">change modes</a> are discussed in more detail below.
 
 ⚠️<strong>BEWARE of copying & pasting keys from this wiki!</strong> For some bizarre reason GitHub's text editor seems to insert invisible characters at the periods, which makes the keys unrecognisable. If you run into this issue, try deleting and replacing the periods (or just use Inline Autocomplete, it's much easier!).
 
@@ -51,197 +51,197 @@ Standard modifiers can affect most of the attributes of your character, and you 
     <tbody>
         <tr>
             <td>Hit points</td>
-            <td><code>system.​attributes.​hp.​starting</code></td>
+            <td><code>system.attributes.hp.starting</code></td>
             <td>Starting hit points (CON added automatically).<br />Change mode for this should be Override</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​attributes.​hp.​perlevel</code></td>
+            <td><code>system.attributes.hp.perlevel</code></td>
             <td>Hit points gained per level<br />Change mode for this should be Override</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​attributes.​hp.​autototal</code></td>
+            <td><code>system.attributes.hp.autototal</code></td>
             <td>Auto Calculate Hit points using starting, per level and bonus.<br />Change mode for this should be Override</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​attributes.​hp.​misc</code></td>
-            <td>Bonus Hit points, e.​g.​ from a feat.​ <strong>(WARNING*)</strong></td>
+            <td><code>system.attributes.hp.misc</code></td>
+            <td>Bonus Hit points, e.g. from a feat. <strong>(WARNING*)</strong></td>
         </tr>
         <tr>
             <td>Healing Surges</td>
-            <td><code>system.​details.​surges.​max</code></td>
+            <td><code>system.details.surges.max</code></td>
             <td>Maximum surges per day</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​details.​surgeBon.​value</code></td>
+            <td><code>system.details.surgeBon.value</code></td>
             <td>Bonus value to healing surges</td>
         </tr>
         <tr>
             <td>Defences</td>
-            <td><code>system.​defences.​fort.​[bonustype]</code></td>
+            <td><code>system.defences.fort.[bonustype]</code></td>
             <td>Fortitude Defence</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​defences.​ref.​[bonustype]</code></td>
+            <td><code>system.defences.ref.[bonustype]</code></td>
             <td>Reflex Defence</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​defences.​wil.​​[bonustype]</code></td>
+            <td><code>system.defences.wil.[bonustype]</code></td>
             <td>Will Defence</td>
         </tr>
         <tr>
             <td>Movement</td>
-            <td><code>system.​movement.​base.​[bonustype]</code></td>
+            <td><code>system.movement.base.[bonustype]</code></td>
             <td>Base movement speed (all others are derived based on this value)</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​movement.​walk.​[bonustype]</code></td>
+            <td><code>system.movement.walk.[bonustype]</code></td>
             <td>Walk (default) speed</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​movement.​run.​​[bonustype]</code></td>
+            <td><code>system.movement.run.[bonustype]</code></td>
             <td>Run Speed</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​movement.​charge.​[bonustype]</code></td>
+            <td><code>system.movement.charge.[bonustype]</code></td>
             <td>Charge Speed</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​movement.​climb.​​[bonustype]</code></td>
+            <td><code>system.movement.climb.[bonustype]</code></td>
             <td>Climb Speed</td>
         </tr>
         <tr>
             <td>Skill Checks</td>
-            <td><code>system.​skills.​acr.​​[bonustype]</code></td>
+            <td><code>system.skills.acr.[bonustype]</code></td>
             <td>Acrobatics</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​arc.​​[bonustype]</code></td>
+            <td><code>system.skills.arc.[bonustype]</code></td>
             <td>Arcana</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​ath.​[bonustype]</code></td>
+            <td><code>system.skills.ath.[bonustype]</code></td>
             <td>Athletics</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​blu.​[bonustype]</code></td>
+            <td><code>system.skills.blu.[bonustype]</code></td>
             <td>Bluff</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​dip.​[bonustype]</code></td>
+            <td><code>system.skills.dip.[bonustype]</code></td>
             <td>Diplomacy</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​dun.​​[bonustype]</code></td>
+            <td><code>system.skills.dun.[bonustype]</code></td>
             <td>Dungeoneering</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​end.​[bonustype]</code></td>
+            <td><code>system.skills.end.[bonustype]</code></td>
             <td>Endurance</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​hea.​[bonustype]</code></td>
+            <td><code>system.skills.hea.[bonustype]</code></td>
             <td>Heal</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​his.​​[bonustype]</code></td>
+            <td><code>system.skills.his.[bonustype]</code></td>
             <td>History</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​ins.​​[bonustype]</code></td>
+            <td><code>system.skills.ins.[bonustype]</code></td>
             <td>Insight</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​itm.​​[bonustype]</code></td>
+            <td><code>system.skills.itm.[bonustype]</code></td>
             <td>Intimidate</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​nat.​​[bonustype]</code></td>
+            <td><code>system.skills.nat.[bonustype]</code></td>
             <td>Nature</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​prc.​​[bonustype]</code></td>
+            <td><code>system.skills.prc.[bonustype]</code></td>
             <td>Perception</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​rel.​[bonustype]</code></td>
+            <td><code>system.skills.rel.[bonustype]</code></td>
             <td>Religion</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​stl.​​[bonustype]</code></td>
+            <td><code>system.skills.stl.[bonustype]</code></td>
             <td>Stealth</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​stw.​[bonustype]</code></td>
+            <td><code>system.skills.stw.[bonustype]</code></td>
             <td>Streetwise</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.​skills.​thi.​[bonustype]</code></td>
+            <td><code>system.skills.thi.[bonustype]</code></td>
             <td>Thievery</td>
         </tr>
         <tr>
             <td>Resistances</td>
-            <td><code>system.​resistances.​[type].​res</code></td>
+            <td><code>system.resistances.[type].res</code></td>
             <td>Resistance to the specified damage type**</td>
         </tr>
         <tr>
             <td>Vulnerabilities</td>
-            <td><code>system.​resistances.​[type].vuln</code></td>
+            <td><code>system.resistances.[type].vuln</code></td>
             <td>Vulnerability to the specified damage type**<br />Expressed as a negative number; should typically use Downgrade change mode</td>
         </tr>
         <tr>
             <td>Initiative</td>
-            <td><code>system.​attributes.​init.​​[bonustype]</code></td>
+            <td><code>system.attributes.init.[bonustype]</code></td>
             <td>Adds value to current Initiative value</td>
         </tr>
         <tr>
             <td>Global Modifiers</td>
-            <td><code>system.modifiers.attack.​[bonustype]</code></td>
+            <td><code>system.modifiers.attack.[bonustype]</code></td>
             <td>Global attack bonus</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.modifiers.damage.​[bonustype]</code></td>
+            <td><code>system.modifiers.damage.[bonustype]</code></td>
             <td>Global damage bonus</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.modifiers.skills.​[bonustype]</code></td>
+            <td><code>system.modifiers.skills.[bonustype]</code></td>
             <td>Global skill check bonus</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.modifiers.defences.​[bonustype]</code></td>
+            <td><code>system.modifiers.defences.[bonustype]</code></td>
             <td>Global defence bonus</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.details.saves.​[bonustype]</code></td>
+            <td><code>system.details.saves.[bonustype]</code></td>
             <td>Global saving throw bonus</td>
         </tr>
     </tbody>
@@ -257,9 +257,9 @@ Standard modifiers can affect most of the attributes of your character, and you 
 
 <h3>Bonus Typing</h3>
 
-As previously mentioned, keys including <code>​[bonustype]</code> above can specify 4e bonus types. You can use this to target a specific bonus type for that attribute (for example, "feat") and combine it with the right change mode ("upgrade" for most bonus types, or "add" for untyped bonuses) to create effects that stack correctly by 4e rules. 
+As previously mentioned, keys including <code>[bonustype]</code> above can specify 4e bonus types. You can use this to target a specific bonus type for that attribute (for example, "feat") and combine it with the right change mode ("upgrade" for most bonus types, or "add" for untyped bonuses) to create effects that stack correctly by 4e rules. 
 
-Currently, intended bonus keys are <code>​feat</code>, <code>​race</code>, <code>​item</code>, <code>​class</code>, <code>​power</code>, <code>​armour</code>, <code>​enhance</code>, <code>​shield</code> and <code>​untyped</code>. If you want to get fancy, arbitrary bonus types should also work in most cases, though they will not be supported by auto-complete.
+Currently, intended bonus keys are <code>feat</code>, <code>race</code>, <code>item</code>, <code>class</code>, <code>power</code>, <code>armour</code>, <code>enhance</code>, <code>shield</code> and <code>untyped</code>. If you want to get fancy, arbitrary bonus types should also work in most cases, though they will not be supported by auto-complete.
 
 <strike>Sometimes you might wish to apply a modifier to the final value *after* all bonus types are applied—common for untyped effects that override a value entirely (eg., "Immobilised" setting speed to 0) or reduce/increase it to a specific value (eg. "Slowed" capping speed at 2). In this case, you can forgo using a bonus type, and instead use the key for the final value, usually <code>value</code>.</strike> <em>(Not currently working, but stay tuned.)</em>
 
