@@ -27,23 +27,29 @@ You use the Active Effects interface to configure both types of modifiers, and y
 ⚠️<em>We highly recommended you install Autocomplete Inline Properties (with integration support from Drac's Foundry 4e Tools) if using Active Effects; it supports all of the attributes on the actors, and all of the possible weapon and damage properties. See <a href="https://github.com/EndlesNights/dnd4eBeta/wiki/Module-Integrations">Module Integrations</a> for details.</em>
 
 <h2>Standard Foundry Modifiers</h2>
-The basics of standard modifiers are:
-
-* They apply to values in the character's permanent data, *not* values that only exist in the context of a power/attack.
-* They *do* respect the "change mode" setting.
-* They *do not* understand 4e bonus types or stacking rules.
-* They *cannot* use custom variables.
-
-Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>[bonustype]</code> in the table. <a href="#bonus-typing">Bonus types</a> and <a href="#change-mode-and-priority">change modes</a> are discussed in more detail below.
-
-⚠️<strong>BEWARE of copying & pasting keys from this wiki!</strong> For some bizarre reason GitHub's text editor seems to insert invisible characters at the periods, which makes the keys unrecognisable. If you run into this issue, try deleting and replacing the periods (or just use Inline Autocomplete, it's much easier!).
-
+<p>The basics of standard modifiers are:</p>
+<ul>
+    <li>
+        <p>They apply to values in the character's permanent data, <em>not</em> values that only exist in the context of a power/attack.</p>
+    </li>
+    <li>
+        <p>They <em>do</em> respect the "change mode" setting.</p>
+    </li>
+    <li>
+        <p>They <em>do not</em> inherently understand 4e stacking rules.</p>
+    </li>
+    <li>
+        <p>They <em>cannot</em> use custom variables.</p>
+    </li>
+</ul>
+<p>Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. @UUID[.qboflcoMlcNMI5mo]{Bonus Types} and @UUID[.klbcINOnroASWmT0]{Change Mode and Priority} are discussed in more detail below.</p>
+<p>Note that keys are case-sensitive; if a key is not working as expected, check that your capitalisation matches the table.</p>
 <h3>Valid Attributes and Keys</h3>
 <table>
-<caption>Attributes for Standard Foundry Effects</caption>
+    <caption>Attributes for Standard Foundry Effects</caption>
     <thead>
         <tr>
-            <th><strong>Roughly What</strong></th>
+            <th style="width:8em"><strong>Roughly What</strong></th>
             <th><strong>Key</strong></th>
             <th><strong>Details</strong></th>
         </tr>
@@ -52,32 +58,43 @@ Standard modifiers can affect most of the attributes of your character, and you 
         <tr>
             <td>Hit points</td>
             <td><code>system.attributes.hp.starting</code></td>
-            <td>Starting hit points (CON added automatically).<br />Change mode for this should be Override</td>
+            <td>
+                <p>Starting hit points (CON added automatically).<br>Change mode for this should be Override</p>
+            </td>
         </tr>
         <tr>
             <td></td>
             <td><code>system.attributes.hp.perlevel</code></td>
-            <td>Hit points gained per level<br />Change mode for this should be Override</td>
+            <td>
+                <p>Hit points gained per level<br>Change mode for this should be Override</p>
+            </td>
         </tr>
         <tr>
             <td></td>
             <td><code>system.attributes.hp.autototal</code></td>
-            <td>Auto Calculate Hit points using starting, per level and bonus.<br />Change mode for this should be Override</td>
+            <td>
+                <p>Auto Calculate Hit points using starting, per level and bonus.<br>Change mode for this should be Override</p>
+            </td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.attributes.hp.misc</code></td>
+            <td><code>system.attributes.hp.[bonustype]</code></td>
             <td>Bonus Hit points, e.g. from a feat. <strong>(WARNING*)</strong></td>
         </tr>
         <tr>
             <td>Healing Surges</td>
-            <td><code>system.details.surges.max</code></td>
-            <td>Maximum surges per day</td>
+            <td><code>system.details.surges.[bonustype]</code></td>
+            <td>Surges per day</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.details.surgeBon.value</code></td>
-            <td>Bonus value to healing surges</td>
+            <td><code>system.details.surgeBon.[bonustype]</code></td>
+            <td>Healing surge value</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td><code>system.details.secondwindbon.[bonustype]</code></td>
+            <td>Bonus HP recovered when using Second Wind</td>
         </tr>
         <tr>
             <td>Defences</td>
@@ -91,8 +108,18 @@ Standard modifiers can affect most of the attributes of your character, and you 
         </tr>
         <tr>
             <td></td>
-            <td><code>system.defences.wil.[bonustype]</code></td>
+            <td><code>system.defences.wil.​[bonustype]</code></td>
             <td>Will Defence</td>
+        </tr>
+        <tr>
+            <td>Saving Throws</td>
+            <td><code>system.details.saves.[bonustype]</code></td>
+            <td>Normal Saving Throws</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td><code>system.details.deathsavebon.[bonustype]</code></td>
+            <td>Death Saves</td>
         </tr>
         <tr>
             <td>Movement</td>
@@ -106,7 +133,7 @@ Standard modifiers can affect most of the attributes of your character, and you 
         </tr>
         <tr>
             <td></td>
-            <td><code>system.movement.run.[bonustype]</code></td>
+            <td><code>system.movement.run.​[bonustype]</code></td>
             <td>Run Speed</td>
         </tr>
         <tr>
@@ -116,17 +143,22 @@ Standard modifiers can affect most of the attributes of your character, and you 
         </tr>
         <tr>
             <td></td>
-            <td><code>system.movement.climb.[bonustype]</code></td>
+            <td><code>system.movement.climb.​[bonustype]</code></td>
             <td>Climb Speed</td>
         </tr>
         <tr>
+            <td></td>
+            <td><code>system.movement.swim.​[bonustype]</code></td>
+            <td>Swim Speed</td>
+        </tr>
+        <tr>
             <td>Skill Checks</td>
-            <td><code>system.skills.acr.[bonustype]</code></td>
+            <td><code>system.skills.acr.​[bonustype]</code></td>
             <td>Acrobatics</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.skills.arc.[bonustype]</code></td>
+            <td><code>system.skills.arc.​[bonustype]</code></td>
             <td>Arcana</td>
         </tr>
         <tr>
@@ -146,7 +178,7 @@ Standard modifiers can affect most of the attributes of your character, and you 
         </tr>
         <tr>
             <td></td>
-            <td><code>system.skills.dun.[bonustype]</code></td>
+            <td><code>system.skills.dun.​[bonustype]</code></td>
             <td>Dungeoneering</td>
         </tr>
         <tr>
@@ -161,27 +193,27 @@ Standard modifiers can affect most of the attributes of your character, and you 
         </tr>
         <tr>
             <td></td>
-            <td><code>system.skills.his.[bonustype]</code></td>
+            <td><code>system.skills.his.​[bonustype]</code></td>
             <td>History</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.skills.ins.[bonustype]</code></td>
+            <td><code>system.skills.ins.​[bonustype]</code></td>
             <td>Insight</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.skills.itm.[bonustype]</code></td>
+            <td><code>system.skills.itm.​[bonustype]</code></td>
             <td>Intimidate</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.skills.nat.[bonustype]</code></td>
+            <td><code>system.skills.nat.​[bonustype]</code></td>
             <td>Nature</td>
         </tr>
         <tr>
             <td></td>
-            <td><code>system.skills.prc.[bonustype]</code></td>
+            <td><code>system.skills.prc.​[bonustype]</code></td>
             <td>Perception</td>
         </tr>
         <tr>
@@ -191,7 +223,7 @@ Standard modifiers can affect most of the attributes of your character, and you 
         </tr>
         <tr>
             <td></td>
-            <td><code>system.skills.stl.[bonustype]</code></td>
+            <td><code>system.skills.stl.​[bonustype]</code></td>
             <td>Stealth</td>
         </tr>
         <tr>
@@ -212,12 +244,12 @@ Standard modifiers can affect most of the attributes of your character, and you 
         <tr>
             <td>Vulnerabilities</td>
             <td><code>system.resistances.[type].vuln</code></td>
-            <td>Vulnerability to the specified damage type**<br />Expressed as a negative number; should typically use Downgrade change mode</td>
+            <td>Vulnerability to the specified damage type**</td>
         </tr>
         <tr>
             <td>Initiative</td>
-            <td><code>system.attributes.init.[bonustype]</code></td>
-            <td>Adds value to current Initiative value</td>
+            <td><code>system.attributes.init.​[bonustype]</code></td>
+            <td>Initiative modifier</td>
         </tr>
         <tr>
             <td>Global Modifiers</td>
@@ -250,18 +282,78 @@ Standard modifiers can affect most of the attributes of your character, and you 
             <td colspan="3"><strong>*Bonus HP Warning:</strong> If you have an effect that modifies these with an ADD, it will repeatedly apply itself if you open and edit the misc bonus hit points via the Hit points Dialog on the sheet. We suggest you either process your hit point bonus using an effect, or by manually entering in the sheet, not both!</td>
         </tr>
         <tr>
-            <td colspan="3"><strong>**Damage types:</strong> See below for <a href="#suitable-properties---weapon-and-power">a list of Damage Types</a>. You can also enter <code>ongoing</code> for ongoing damage, a special "type" that applies specifically to damage using the ongoing damage automation feature.</td>
+            <td colspan="3"><strong>**Damage types:</strong> See below for @UUID[.pBOVHiKQnqbm6xMx]{a list of damage type keys}. You can also enter <code>ongoing</code> for ongoing damage, a special "type" that applies specifically to damage using the ongoing damage automation feature.</td>
         </tr>
     </tfoot>
 </table>
 
 <h3>Bonus Typing</h3>
 
-As previously mentioned, keys including <code>[bonustype]</code> above can specify 4e bonus types. You can use this to target a specific bonus type for that attribute (for example, "feat") and combine it with the right change mode ("upgrade" for most bonus types, or "add" for untyped bonuses) to create effects that stack correctly by 4e rules. 
-
-Currently, intended bonus keys are <code>feat</code>, <code>race</code>, <code>item</code>, <code>class</code>, <code>power</code>, <code>armour</code>, <code>enhance</code>, <code>shield</code> and <code>untyped</code>. If you want to get fancy, arbitrary bonus types should also work in most cases, though they will not be supported by auto-complete.
-
-<strike>Sometimes you might wish to apply a modifier to the final value *after* all bonus types are applied—common for untyped effects that override a value entirely (eg., "Immobilised" setting speed to 0) or reduce/increase it to a specific value (eg. "Slowed" capping speed at 2). In this case, you can forgo using a bonus type, and instead use the key for the final value, usually <code>value</code>.</strike> <em>(Not currently working, but stay tuned.)</em>
+<p>Keys including ​<code>[bonustype]</code> above can specify 4e bonus types. You can use this to target a specific bonus type for that attribute (for example, <code>feat</code>) and combine it with the right change mode (<code>upgrade</code> for most bonus types, or <code>add</code> for untyped bonuses) to create effects that stack correctly by 4e rules.</p>
+<p>Valid bonus keys for all properties are:</p>
+<ul style="columns:3">
+    <li>
+        <p>​<code>feat</code></p>
+    </li>
+    <li>
+        <p><code>​race</code></p>
+    </li>
+    <li>
+        <p>​<code>item</code></p>
+    </li>
+    <li>
+        <p><code>​class</code></p>
+    </li>
+    <li>
+        <p>​<code>power</code></p>
+    </li>
+    <li>
+        <p><code>​​enhance</code></p>
+    </li>
+    <li>
+        <p>​<code>untyped</code></p>
+    </li>
+</ul>
+<p>Defences can also use:</p>
+<ul style="columns:3">
+    <li>
+        <p><code>armour</code></p>
+    </li>
+    <li>
+        <p><code>shield</code></p>
+    </li>
+</ul>
+<p>Unrecognised bonus types should not cause errors, but will be ignored by the target property. Keys without ​<code>[bonustype]</code> cannot use bonus type keys.</p>
+<h4>Special "Types"</h4>
+<p>Sometimes you might wish to apply a modifier to the final value after all bonus types are applied—common for untyped effects that override a value entirely or reduce/increase it to a specific value. For example, the Immobilised condition setting speed to 0, or the Slowed condition capping all movement speeds at 2.</p>
+<p>In this case, there are a few special keys you can use in place of bonus type, that will create the correct behaviour.</p>
+<table>
+    <caption>Special keys for Standard Foundry Effects</caption>
+    <thead>
+        <tr>
+            <th style="min-width:6em"><strong>Key</strong></th>
+            <th><strong>Behaviour</strong></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>floor</code></td>
+            <td>Sets the minimum possible final value for the parent property; after normal bonus calculation, the final value will be set to <code>floor</code> if it would have been lower than <code>floor</code>.</td>
+        </tr>
+        <tr>
+            <td><code>ceil</code></td>
+            <td>
+                <p>Sets the maximum possible final value for the parent property; after normal bonus calculation, the final value will be set to <code>ceil</code> if it would have been higher than <code>ceil</code>.<br><code>ceil</code> takes precedence over <code>floor</code>, because something has to have priority, and in 4e penalties <em>tend</em> to beat bonuses.</p>
+            </td>
+        </tr>
+        <tr>
+            <td><code>absolute</code></td>
+            <td>Overrides the final value for the parent property; ignores <em>all</em> other modifiers, including effects, manually entered bonuses, and <code>ceil</code>/<code>floor</code>.</td>
+        </tr>
+    </tbody>
+</table>
+<p>These special keys are available for most actor values that can use 4e bonus types—so defences, inititiative, speed, skills, HP and surges, global modifiers, and so forth.</p>
+<p><strong>Damage Resistance/Vulnerability:</strong> Resistances and vulnerabilities do not use typed bonuses, instead using their own <code>res</code> and <code>vuln</code> keys; this means <code>ceil</code> and <code>floor</code> have no effect. However, as a special case, you <em>can</em> use the <code>absolute</code> key in place of <code>res</code>/<code>vuln</code> to set a single absolute value for a given damage type. This will result in vulnerability if the value is negative, or resistance if the value is positive.</p>
 
 <h3>Change Mode and Priority</h3>
 
