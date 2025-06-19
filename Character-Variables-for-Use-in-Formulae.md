@@ -73,6 +73,16 @@
             <td>1 if the character's current hit points are at or below half of their total hit points, 0 otherwise</td>
         </tr>
         <tr>
+            <td><code>@scale</code></td>
+            <td>
+                <p>The common scale of 1 per five character levels.<br>To start the scale at a level higher than 1, add a number value to the end. (eg. <code>@scale4</code> returns 1 at level 4, 2 at level 9, etc)</p>
+            </td>
+        </tr>
+        <tr>
+            <td><code>@sneak</code></td>
+            <td>The unique tier-based scale used for sneak attack dice (since it's so difficult to formulate manually).</td>
+        </tr>
+        <tr>
             <td><code>@atkMod</code></td>
             <td>Actor's global attack modifier, specified in the Modifiers section at the top of the Effects tab.</td>
         </tr>
