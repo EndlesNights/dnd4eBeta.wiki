@@ -83,6 +83,18 @@
             <td>The unique tier-based scale used for sneak attack dice (since it's so difficult to formulate manually).</td>
         </tr>
         <tr>
+            <td><code>@enhArmour</code></td>
+            <td>
+                <p>Actor's current enhancement bonus to AC. Useful to scale something based on magic armour.<br>(Will check inherent enhancement bonuses if those are enabled, not just items.)</p>
+            </td>
+        </tr>
+        <tr>
+            <td><code>@enhNAD</code></td>
+            <td>
+                <p>Actor's current enhancement bonus to Non-AC Defences. Useful to scale something based on a magical neck item.<br>(The bonus should always be the same for all NADs, but if it isn't for some reason, the lowest value will be used.)<br>(Will check inherent enhancement bonuses if those are enabled, not just items)</p>
+            </td>
+        </tr>
+        <tr>
             <td><code>@atkMod</code></td>
             <td>Actor's global attack modifier, specified in the Modifiers section at the top of the Effects tab.</td>
         </tr>
