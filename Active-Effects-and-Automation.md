@@ -42,7 +42,7 @@ You use the Active Effects interface to configure both types of modifiers, and y
         <p>They <em>cannot</em> use custom variables.</p>
     </li>
 </ul>
-<p>Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. @UUID[.qboflcoMlcNMI5mo]{Bonus Types} and @UUID[.klbcINOnroASWmT0]{Change Mode and Priority} are discussed in more detail below.</p>
+<p>Standard modifiers can affect most of the attributes of your character, and you can use the "change mode" setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. Bonus Types and Change Mode/Priority are discussed in more detail below.</p>
 <p>Note that keys are case-sensitive; if a key is not working as expected, check that your capitalisation matches the table.</p>
 <h3>Valid Attributes and Keys</h3>
 <table>
@@ -282,7 +282,7 @@ You use the Active Effects interface to configure both types of modifiers, and y
             <td colspan="3"><strong>*Bonus HP Warning:</strong> If you have an effect that modifies these with an ADD, it will repeatedly apply itself if you open and edit the misc bonus hit points via the Hit points Dialog on the sheet. We suggest you either process your hit point bonus using an effect, or by manually entering in the sheet, not both!</td>
         </tr>
         <tr>
-            <td colspan="3"><strong>**Damage types:</strong> See below for @UUID[.pBOVHiKQnqbm6xMx]{a list of damage type keys}. You can also enter <code>ongoing</code> for ongoing damage, a special "type" that applies specifically to damage using the ongoing damage automation feature.</td>
+            <td colspan="3"><strong>**Damage types:</strong> See below for a list of damage type keys. You can also enter <code>ongoing</code> for ongoing damage, a special "type" that applies specifically to damage using the ongoing damage automation feature.</td>
         </tr>
     </tfoot>
 </table>
