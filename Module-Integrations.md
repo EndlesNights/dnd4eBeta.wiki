@@ -64,11 +64,12 @@ Lets you quickly target counters under Measured Templates for AOE
 
 [https://github.com/FoxLee/fox-4e-styling](https://github.com/FoxLee/fox-4e-styling)
 
-Restyles almost the entire system to use the same styling as the D&D 4e books.
+Made specifically for D&D4e, it restyles almost the entire system to use the same styling as the D&D 4e books.
 
 * Chat Cards look like the power cards in 4e books
-* Journals use the same style and fonts as 4e books
-* Entirely new monster sheet that lays out monster info as per MM3. (switch between using the "sheet" option in the top right)
+* New journal sheets styled after 4e books with Player, GM and Monster book colour schemes
+* Entirely new monster and trap/hazard sheets that lay out monster info as per MM3. (switch between using the "sheet" option in the top right)
+* Entirely new PC character sheet with a focus on in-play usability and looking really nice. (switch between using the "sheet" option in the top right)
 * Enhanced tooltips for chat cards
 
 <h2>Inkpot - Icons</h2>
