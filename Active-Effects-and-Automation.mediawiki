@@ -18,7 +18,7 @@ Modifiers in an Active Effect can use mathematical formulae to calculate their v
 
 * '''Example:''' Steve's fighter class features uses <code>@level</code> to calculate his hit points (among others)
 
-You can see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae]{Possible Variables in Formulae} for a list of useful variables.
+You can see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae]{Possible Variables in Formulae} for a list of useful variables. Modifiers can also set or reference custom @variables, allowing the adventurous to create even more complex effects.
 
 ==== Solidified Variables ====
 
@@ -27,6 +27,11 @@ Note that variables always refer to the actor ''to which the effect is currently
 For effects like this, you can use the <code>solidify</code> wrapper to tell the system that the variable needs to be replaced ''before'' the receiving actor gets the effect, so it retains the value from the originating actor.
 
 To use solidify, just wrap an existing variable like so: <code>$solidify(@variableName)</code>.
+
+==== Conditional Effects ====
+Sometimes you might want to create a temporary or passive effect that only grants its modifiers under certain conditions. This option unfortunately isn't available in the system, without using macros or specialised modules.
+
+However, there is a viable workaround for one common use case, a numerical modifier that is only active while the creature is bloodied. To achieve this, you can multiply the desired value by the @bloodied variable; this will result in the original value while the character is bloodied, but a 0 value otherwise.
 
 === &quot;Standard&quot; Versus &quot;Custom 4E&quot; Modifiers ===
 
@@ -47,7 +52,6 @@ The basics of standard modifiers are:
 * They apply to values in the character's permanent data, ''not'' values that only exist in the context of a power/attack.
 * They ''do'' respect the &quot;change mode&quot; setting.
 * They ''do not'' inherently understand 4e stacking rules.
-* They ''cannot'' use custom variables.
 
 Standard modifiers can affect most of the attributes of your character, and you can use the &quot;change mode&quot; setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#bonus-typing]{Bonus Types} and [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#change-mode-and-priority]{Change Mode and Priority} are discussed in more detail below.
 
@@ -236,11 +240,16 @@ Change mode for this should be Override
 | <code>system.details.saves.​[bonustype]</code>
 | Global saving throw bonus
 |-
+| Marker
+| <code>system.marker</code>
+| UUID of the actor currently marking the creature (if any)
+|-
 ! colspan="3"| '''*Bonus HP Warning:''' If you have an effect that modifies these with an ADD, it will repeatedly apply itself if you open and edit the misc bonus hit points via the Hit points Dialog on the sheet. We suggest you either process your hit point bonus using an effect, or by manually entering in the sheet, not both!
 |-
 ! colspan="3"| '''**Damage types:''' See below for [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#damage-type-keys]{a list of damage type keys}. You can also enter <code>ongoing</code> for ongoing damage, a special &quot;type&quot; that applies specifically to damage using the ongoing damage automation feature.
 |}
 
+=== Bonus Typing ===
 Keys including ​<code>[bonustype]</code> above can specify 4e bonus types. You can use this to target a specific bonus type for that attribute (for example, <code>feat</code>) and combine it with the right change mode (<code>upgrade</code> for most bonus types, or <code>add</code> for untyped bonuses) to create effects that stack correctly by 4e rules.
 
 Valid bonus keys for all properties are:
@@ -288,6 +297,7 @@ These special keys are available for most actor values that can use 4e bonus typ
 
 '''Damage Resistance/Vulnerability:''' Resistances and vulnerabilities do not use typed bonuses, instead using their own <code>res</code> and <code>vuln</code> keys; this means <code>ceil</code> and <code>floor</code> have no effect. However, as a special case, you ''can'' use the <code>absolute</code> key in place of <code>res</code>/<code>vuln</code> to set a single absolute value for a given damage type. This will result in vulnerability if the value is negative, or resistance if the value is positive.
 
+=== Change Mode and Priority ===
 Standard Foundry modifiers don't understand 4e bonus stacking rules, but you ''can'' use the &quot;change mode&quot; setting to create the correct behaviour for many bonuses/penalties. For example, using the &quot;upgrade&quot; mode allows you to create the correct &quot;highest only&quot; behaviour for most typed bonuses, and for damage resistance values.
 
 However, sometimes you will need one modifier to take precedence over another. For example, if you have a &quot;reduce resistance by 5&quot; effect, you will need it to be applied ''after'' any effects using the &quot;upgrade&quot; mode. In this case, you can enter a value in the &quot;Priority&quot; field for the modifier.
@@ -324,14 +334,13 @@ The &quot;custom&quot; change mode allows for bespoke system-based processing of
 
 '''Note:''' Change mode only matters in the context of the specific key you're using. If you have one bonus using the <code>feat</code> key and another using the <code>power</code> key, change mode will make no difference to how those two values interact.
 
-== Custom 4E Modifiers ==
+== Custom 4e Modifiers ==
 
 The basics of custom 4e modifiers are:
 
 * They apply only to the properties of powers/attacks only.
 * They ''do not'' respect the &quot;change mode&quot; setting.
 * They ''do'' understand 4e stacking rules.
-* They ''can'' use custom variables.
 
 Custom 4e effects let you apply conditional modifiers to attack and/or damage based on the keywords, damage type, power source, weapon/implement and other properties included each time you use an attack or power.
 
@@ -339,14 +348,14 @@ Custom 4e effects let you apply conditional modifiers to attack and/or damage ba
 
 They ''do not'' respect &quot;change mode&quot;, and treat all changes as &quot;add&quot; (while applying 4e bonus type stacking appropriately). However, they ''do'' respect whether an effect is set to &quot;enabled&quot; or &quot;disabled&quot;; only enabled effects will be counted.
 
-=== Valid attribute keys ===
+=== Valid Attribute Keys ===
 
 Attribute keys for custom 4e effects must fit one of four patterns:
 
-* <code>power.attack.[Property].[BonusType]</code>
-* <code>power.damage.[Property].[BonusType]</code>
-* <code>weapon.attack.[Property].[BonusType]</code>
-* <code>weapon.damage.[Property].[BonusType]</code>
+* <code>power.attack.[Condition].[BonusType]</code>
+* <code>power.damage.[Conditon].[BonusType]</code>
+* <code>weapon.attack.[Condition].[BonusType]</code>
+* <code>weapon.damage.[Condition].[BonusType]</code>
 
 <code>power.attack</code> will add to the attack roll of matching powers.
 
@@ -356,7 +365,7 @@ Attribute keys for custom 4e effects must fit one of four patterns:
 
 <code>weapon.damage</code> will add to all damage rolls of any power that uses the matching weapon/implements.
 
-<code>[Property]</code> is the filter property that the power/weapon must have in order to qualify for this boost. It is the sheet's internal key, not the localised name. (See list below.)
+<code>[Condition]</code> is the filter condition that the power/weapon must have in order to qualify for this modification. It is the system's internal key, not the localised name. (See list below.)
 
 <code>[BonusType]</code> is the 4e bonus type, so that stacking rules between multiple types can be correctly applied.
 
@@ -365,6 +374,10 @@ Attribute keys for custom 4e effects must fit one of four patterns:
 All bonuses must have a type here. Untyped bonuses should use the type “<code>untyped</code>” and they will stack, while all others will only take the highest bonus.(This is due to an internal implemental detail of effects. I wanted to make it so you did not have to put a type on untyped bonuses, but that is not possible in Foundry).
 
 If using Auto-completer, autocomplete has been populated with a selection of the most common bonus types, but there is nothing stopping you using your own. Only <code>untyped</code> is treated any differently.
+
+=== Compound Property Keys ===
+
+As of version 0.6.13, you can chain property values together to create a key with more than one condition (e.g. "all weapons with which you are proficient"). To do this, just repeat the <code>.[Condition]</code> fragment as many times as you need, including the period each time. You must still specify all other parts of the key.
 
 === Power Attributes vs Weapon Attributes ===
 
@@ -378,7 +391,7 @@ For these keys, the equipped weapon's values are checked only for powers with &q
 
 Unlike standard Foundry modifiers, custome 4e modifiers can use custom <code>@variables</code> (see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae]{Possible Variables in Formulae}) in addition to normal variables.
 
-Similarly, because these effects are only applied to attacks and damage rolls, they have access to all the Power and Weapon <code>@variables</code> as well as the actor ones, though I would caution using them as it will probably get confusing.
+Similarly, because custom 4e modifiers are only applied to attacks and damage rolls, they have access to all the Power and Weapon <code>@variables</code> as well as the actor ones. Be cautious if you choose to use these, as it may sometimes be ambiguous which set of values you are trying to access.
 
 === Examples ===
 
@@ -390,12 +403,16 @@ Similarly, because these effects are only applied to attacks and damage rolls, t
 <code>power.damage.meleeWeapon.item = @tier</code>
 * Trait that gives a racial bonus to implement attack rolls:<br />
 <code>power.damage.usesImplement.race = 1</code>
+* Compound key for a power bonus to attack rolls with offhand light blades:
+<code>weapon.attack.bladeL.off.power = 1</code>
 
 They will show in formula when rolls are made as <code>@[BonusType]EffectBonus</code> e.g. <code>@FeatEffectBonus</code>. If you do not see one of these in the formula of a roll when you make it, then the effect has not been applied.
 
 === Debugging ===
 
 There is a system configuration option that you can enable where the effect application will log a lot of information to the console whenever you roll attack or damage so you can debug why a value is being applied (or not).
+
+=== Suitable Properties—Weapon/Implement ===
 
 The properties below are used for modifiers targeting <code>weapon</code>-based keys.
 
@@ -564,6 +581,7 @@ The properties below are used for modifiers targeting <code>weapon</code>-based 
 | Matches anything with the &quot;special&quot; tag
 |}
 
+=== Suitable Properties—Power ===
 The properties below are used for modifiers targeting <code>power</code>-based keys.
 
 {| class="wikitable" style="width:fit-content"
@@ -861,7 +879,7 @@ If you want to create a regeneration effect, just select <code>[Regeneration]</c
 
 ==== Config Tips ====
 
-* The &quot;value&quot; field accepts <code>@variables</code>, the same as modifier effects (see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae]{Possible Variables in Formulae}). '''However—'''Keep in mind that variables reference values on the actor who ''receives'' the effect, not the actor who ''inflicts'' the effect. If you're making a power that applies ongoing damage/regen to another creature, you will probably still need to enter the actual number.
+* The &quot;value&quot; field accepts <code>@variables</code>, the same as modifier effects (see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae]{Possible Variables in Formulae}). Don't forget to <code>$solidify()</code> any variables that need to refer to the source actor!
 * You can select multiple damage types from the list using '''ctrl+click''' or '''cmd+click''' (depending on your computer/OS).
 ** Note that this creates ''one'' ongoing damage instance with ''multiple damage types''. If you need two ongoing damage instances, each with a different type, you should instead add a second damage entry to the list.
 ** Regen is incompatible with other damage types, for obvious reasons. If you select multiple types including Regeneration, Regen will take precedence.
