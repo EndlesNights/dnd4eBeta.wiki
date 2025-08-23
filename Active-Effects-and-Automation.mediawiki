@@ -387,10 +387,6 @@ For these keys, the equipped weapon's values are checked only for powers with &q
 
 '''Note:''' Since damage type is inherited when the power/weapon is configured, the power-based keys ''do'' include the weapon's damage type (assuming the weapon is configured with a damage type override).
 
-=== Custom Variables ===
-
-Unlike standard Foundry modifiers, custome 4e modifiers can use custom <code>@variables</code> (see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae]{Possible Variables in Formulae}) in addition to normal variables.
-
 Similarly, because custom 4e modifiers are only applied to attacks and damage rolls, they have access to all the Power and Weapon <code>@variables</code> as well as the actor ones. Be cautious if you choose to use these, as it may sometimes be ambiguous which set of values you are trying to access.
 
 === Examples ===
