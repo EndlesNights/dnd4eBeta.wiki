@@ -18,7 +18,7 @@ Modifiers in an Active Effect can use mathematical formulae to calculate their v
 
 * '''Example:''' Steve's fighter class features uses <code>@level</code> to calculate his hit points (among others)
 
-You can see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae]{Possible Variables in Formulae} for a list of useful variables. Modifiers can also set or reference custom @variables, allowing the adventurous to create even more complex effects.
+You can see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae Possible Variables in Formulae] for a list of useful variables. Modifiers can also set or reference custom @variables, allowing the adventurous to create even more complex effects.
 
 ==== Solidified Variables ====
 
@@ -41,7 +41,7 @@ However, the 4e system also has unique code that lets you target properties in a
 
 You use the Active Effects interface to configure both types of modifiers, and you can mix and match both types of modifiers in one Active Effect if you wish. However, the two types are applied in very different ways, so they have their own behaviours. They also have different sets of &quot;keys&quot;—the text strings you need to enter to target the desired property to be modified. Details and common keys for each type are provided below.
 
-⚠️''We highly recommended you install Autocomplete Inline Properties (with integration support from Drac's Foundry 4e Tools) if using Active Effects; it supports all of the attributes on the actors, and all of the possible weapon and damage properties. See [https://github.com/EndlesNights/dnd4eBeta/wiki/Module-Integrations]{Module Integrations} for details.''
+⚠️''We highly recommended you install Autocomplete Inline Properties (with integration support from Drac's Foundry 4e Tools) if using Active Effects; it supports all of the attributes on the actors, and all of the possible weapon and damage properties. See [https://github.com/EndlesNights/dnd4eBeta/wiki/Module-Integrations Module Integrations] for details.''
 
 ⚠️'''''Keys/variables used in active effects are always Case-Sensitive.''' Your input must match the capitalisation specified. If your effect is not working, this probably the first thing to check.''
 
@@ -53,7 +53,7 @@ The basics of standard modifiers are:
 * They ''do'' respect the &quot;change mode&quot; setting.
 * They ''do not'' inherently understand 4e stacking rules.
 
-Standard modifiers can affect most of the attributes of your character, and you can use the &quot;change mode&quot; setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#bonus-typing]{Bonus Types} and [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#change-mode-and-priority]{Change Mode and Priority} are discussed in more detail below.
+Standard modifiers can affect most of the attributes of your character, and you can use the &quot;change mode&quot; setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#bonus-typing Bonus Types] and [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#change-mode-and-priority Change Mode and Priority] are discussed in more detail below.
 
 Note that keys are case-sensitive; if a key is not working as expected, check that your capitalisation matches the table.
 
@@ -70,19 +70,16 @@ Note that keys are case-sensitive; if a key is not working as expected, check th
 | <code>system.​attributes.​hp.​starting</code>
 | Starting hit points (CON added automatically).<br />
 Change mode for this should be Override
-
 |-
 |
 | <code>system.​attributes.​hp.​perlevel</code>
 | Hit points gained per level<br />
 Change mode for this should be Override
-
 |-
 |
 | <code>system.​attributes.​hp.​autototal</code>
 | Auto Calculate Hit points using starting, per level and bonus.<br />
 Change mode for this should be Override
-
 |-
 |
 | <code>system.​attributes.​hp.​[bonustype]</code>
@@ -101,6 +98,10 @@ Change mode for this should be Override
 | Bonus HP recovered when using Second Wind
 |-
 | Defences
+| <code>system.​defences.​ac.​[bonustype]</code>
+| Armour Class
+|-
+| 
 | <code>system.​defences.​fort.​[bonustype]</code>
 | Fortitude Defence
 |-
@@ -240,13 +241,65 @@ Change mode for this should be Override
 | <code>system.details.saves.​[bonustype]</code>
 | Global saving throw bonus
 |-
+| Common Situational Attack Modifiers
+| <code>system.commonAttackBonuses.bloodied</code>
+| Bonus to hit a bloodied target (default 0)
+|-
+| 
+| <code>system.commonAttackBonuses.comAdv</code>
+| Bonus to hit with combat advantage (default 2)
+|-
+| 
+| <code>system.commonAttackBonuses.charge</code>
+| Bonus to hit when charging (default 1)
+|-
+| 
+| <code>system.commonAttackBonuses.conceal</code>
+| Penalty to hit a target with concealment target (default -2)
+|-
+| 
+| <code>system.commonAttackBonuses.concealTotal</code>
+| Penalty to hit a target with total concealment (default -5)
+|-
+| 
+| <code>system.commonAttackBonuses.cover</code>
+| Penalty to hit a target with cover (default -2)
+|-
+| 
+| <code>system.commonAttackBonuses.coverSup</code>
+| Penalty to hit a target with superior cover (default -5)
+|-
+| 
+| <code>system.commonAttackBonuses.longRange</code>
+| Penalty to hit at long range (default -2)
+|-
+| 
+| <code>system.commonAttackBonuses.marked</code>
+| Penalty to hit a while ignoring a mark (default -2)
+|-
+| 
+| <code>system.commonAttackBonuses.prone</code>
+| Penalty to hit while prone (default -2) 
+|-
+| 
+| <code>system.commonAttackBonuses.restrained</code>
+| Penalty to hit while restrained (default -2)
+|-
+| 
+| <code>system.commonAttackBonuses.running</code>
+| Penalty to hit while running (default -5)
+|-
+| 
+| <code>system.commonAttackBonuses.squeez</code>
+| Penalty to hit while squeezing (default -5)
+|-
 | Marker
 | <code>system.marker</code>
 | UUID of the actor currently marking the creature (if any)
 |-
 ! colspan="3"| '''*Bonus HP Warning:''' If you have an effect that modifies these with an ADD, it will repeatedly apply itself if you open and edit the misc bonus hit points via the Hit points Dialog on the sheet. We suggest you either process your hit point bonus using an effect, or by manually entering in the sheet, not both!
 |-
-! colspan="3"| '''**Damage types:''' See below for [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#damage-type-keys]{a list of damage type keys}. You can also enter <code>ongoing</code> for ongoing damage, a special &quot;type&quot; that applies specifically to damage using the ongoing damage automation feature.
+! colspan="3"| '''**Damage types:''' See below for [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#damage-type-keys a list of damage type keys]. You can also enter <code>ongoing</code> for ongoing damage, a special &quot;type&quot; that applies specifically to damage using the ongoing damage automation feature.
 |}
 
 === Bonus Typing ===
@@ -875,7 +928,7 @@ If you want to create a regeneration effect, just select <code>[Regeneration]</c
 
 ==== Config Tips ====
 
-* The &quot;value&quot; field accepts <code>@variables</code>, the same as modifier effects (see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae]{Possible Variables in Formulae}). Don't forget to <code>$solidify()</code> any variables that need to refer to the source actor!
+* The &quot;value&quot; field accepts <code>@variables</code>, the same as modifier effects (see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae Possible Variables in Formulae]). Don't forget to <code>$solidify()</code> any variables that need to refer to the source actor!
 * You can select multiple damage types from the list using '''ctrl+click''' or '''cmd+click''' (depending on your computer/OS).
 ** Note that this creates ''one'' ongoing damage instance with ''multiple damage types''. If you need two ongoing damage instances, each with a different type, you should instead add a second damage entry to the list.
 ** Regen is incompatible with other damage types, for obvious reasons. If you select multiple types including Regeneration, Regen will take precedence.
