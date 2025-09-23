@@ -401,48 +401,69 @@ Custom 4e effects let you apply conditional modifiers to attack and/or damage ba
 
 They ''do not'' respect &quot;change mode&quot;, and treat all changes as &quot;add&quot; (while applying 4e bonus type stacking appropriately). However, they ''do'' respect whether an effect is set to &quot;enabled&quot; or &quot;disabled&quot;; only enabled effects will be counted.
 
+<span id="valid-attribute-keys"></span>
 === Valid Attribute Keys ===
 
-Attribute keys for custom 4e effects must fit one of four patterns:
+Attribute keys for custom 4e modifiers must fit the following pattern:<code>(power|weapon).(attack|damage|defence).[Condition].[BonusType]</code>
 
-* <code>power.attack.[Condition].[BonusType]</code>
-* <code>power.damage.[Conditon].[BonusType]</code>
-* <code>weapon.attack.[Condition].[BonusType]</code>
-* <code>weapon.damage.[Condition].[BonusType]</code>
+* '''<code>(power|weapon)</code>'''selects which set of attributes we are checking our condition against.
+* '''<code>(attack|damage|defence)</code>''' selects the value we are actually looking to change with this effect.
+* '''<code>[Condition]</code>''' is a filter condition that the power or weapon must have in order to qualify for this modifier.
+* '''<code>[BonusType]</code>''' is the 4e bonus type of this modifier, which allows the system to apply the correct stacking rules when you have multiple modifiers active.
 
-<code>power.attack</code> will add to the attack roll of matching powers.
+The four parts of the key are explained more thoroughly below.
 
-<code>weapon.attack</code> will add to the attack roll of any power that uses the matching weapon/implement.
+<span id="powerweapon"></span>
+==== Power/Weapon ====
 
-<code>power.damage</code> will add to all damage rolls of matching powers.
+For a custom 4e modifier to work, the first part of the key must be one of these two values, and must be lowercase. Any other value will prevent the system from recognising the modifier.
 
-<code>weapon.damage</code> will add to all damage rolls of any power that uses the matching weapon/implements.
+* <code>power</code> means the effect will check the attributes of the power used (e.g. keywords, damage types, defence targeted, etc.)
+* <code>weapon</code> means it will check the attributes of the weapon/implement used (e.g. weapon group, properties etc.).
 
-<code>[Condition]</code> is the filter condition that the power/weapon must have in order to qualify for this modification. It is the system's internal key, not the localised name. (See list below.)
+<span id="power-attributes-vs-weapon-attributes"></span>
+===== Power Attributes vs Weapon Attributes =====
 
-<code>[BonusType]</code> is the 4e bonus type, so that stacking rules between multiple types can be correctly applied.
-
-=== Bonus Types ===
-
-All bonuses must have a type here. Untyped bonuses should use the type “<code>untyped</code>” and they will stack, while all others will only take the highest bonus.(This is due to an internal implemental detail of effects. I wanted to make it so you did not have to put a type on untyped bonuses, but that is not possible in Foundry).
-
-If using Auto-completer, autocomplete has been populated with a selection of the most common bonus types, but there is nothing stopping you using your own. Only <code>untyped</code> is treated any differently.
-
-=== Compound Property Keys ===
-
-As of version 0.6.13, you can chain property values together to create a key with more than one condition (e.g. "all weapons with which you are proficient"). To do this, just repeat the <code>.[Condition]</code> fragment as many times as you need, including the period each time. You must still specify all other parts of the key.
-
-=== Power Attributes vs Weapon Attributes ===
-
-Note that power-based keys look at the power's keywords and properties, not those of the equipped weapon/implement. For example, while the &quot;imp&quot; key given in the Weapon Properties table will only apply if the equipped weapon is an implement, the &quot;usesImplement&quot; key in the Power Required Tool table will only apply if the power itself has the implement keyword.
+While some properties (such as damage types and range) may be valid for both power-based and weapon-based keys, they are not always equivalent. Power-based keys look at the power's keywords and properties, not those of the equipped weapon/implement. For example, while the &quot;imp&quot; key given in the Weapon Properties table will apply whenever the equipped weapon is an implement, the &quot;usesImplement&quot; key in the Power Required Tool table will only apply if the power itself has the implement keyword.
 
 For these keys, the equipped weapon's values are checked only for powers with &quot;melee or ranged weapon&quot; tool usage, where the power determines its keywords based on the actual weapon used.
 
+Similarly, because custom 4e modifiers are only applied to attacks and damage rolls, they have access to all the Power and Weapon <code>@variables</code> as well as the actor ones. Be cautious if you choopse to use these, as it may sometimes be ambiguous which set of values you are trying to access.
+
 '''Note:''' Since damage type is inherited when the power/weapon is configured, the power-based keys ''do'' include the weapon's damage type (assuming the weapon is configured with a damage type override).
 
-Similarly, because custom 4e modifiers are only applied to attacks and damage rolls, they have access to all the Power and Weapon <code>@variables</code> as well as the actor ones. Be cautious if you choose to use these, as it may sometimes be ambiguous which set of values you are trying to access.
+<span id="attackdamagedefence"></span>
+==== Attack/Damage/Defence ====
 
-=== Examples ===
+The second part of the key must be one these of three values, and must be lowercase. Any other value will invalidate the effect.
+
+* <code>attack</code> modifies the attack roll of matching powers/weapons used by the character
+* <code>damage</code> modifies the damage roll of matching powers/weapons used by the character
+* <code>defence</code> modifies the character's defence ''against'' matching powers/weapons
+
+<span id="condition"></span>
+==== Condition ====
+
+The third part of the key must be a filter condition to match against the attributes of power or weapon; for example, a weapon group for weapons, a power source for powers, or a damage type for either. Weapons/Powers that don't match the criteria will not receive the modifier.
+
+Note that the key must be the system's internal key, not the localised name. For a full list of available conditions, see the &quot;Suitable Properties&quot; and &quot;Damage Type Keys&quot; tables. An unrecognised value will prevent the effect from matching any powers/weapons.
+
+<span id="compound-conditions"></span>
+===== Compound Conditions =====
+
+As of version 0.6.13, you can chain property values together to create a key with more than one condition (e.g. &quot;all weapons with which you are proficient&quot;). To do this, just repeat the <code>.[Condition]</code> fragment as many times as you need, including the period each time. You must still specify all other parts of the key.
+
+<span id="bonus-type"></span>
+==== Bonus Type ====
+
+The final part of the key must be a bonus type. Due to Foundry's internal behaviours, a type must be provided even for modifiers with no specific type in the rules; therefore, typeless bonuses and penalties should use <code>untyped</code>.
+
+As per 4e rules, the system will only apply the highest modifier of any given type to a roll or attribute, expect for <code>untyped</code> modifiers; these will always stack, regardless of whether they are positive or negative. Therefore, all penalties should be <code>untyped</code>, to avoid being compared against a non-negative modifier and discarded.
+
+While you must always provide a bonus type, there is no validation against the types specified in the 4e rules; you can use anything you like, with <code>untyped</code> being the only one that's treated any differently from the rest. If you're using Inline Autocomplete, the autocomplete list is populated with a selection of common bonus types for convenience.
+
+<span id="example-modifiers"></span>
+=== Example Modifiers ===
 
 * Weapon Focus (Heavy Blade):<br />
 <code>weapon.damage.bladeh.feat = @tier</code>
@@ -452,11 +473,12 @@ Similarly, because custom 4e modifiers are only applied to attacks and damage ro
 <code>power.damage.meleeWeapon.item = @tier</code>
 * Trait that gives a racial bonus to implement attack rolls:<br />
 <code>power.damage.usesImplement.race = 1</code>
-* Compound key for a power bonus to attack rolls with offhand light blades:
+* Compound key for a power bonus to attack rolls with offhand light blades:<br />
 <code>weapon.attack.bladeL.off.power = 1</code>
 
 They will show in formula when rolls are made as <code>@[BonusType]EffectBonus</code> e.g. <code>@FeatEffectBonus</code>. If you do not see one of these in the formula of a roll when you make it, then the effect has not been applied.
 
+<span id="debugging"></span>
 === Debugging ===
 
 There is a system configuration option that you can enable where the effect application will log a lot of information to the console whenever you roll attack or damage so you can debug why a value is being applied (or not).
