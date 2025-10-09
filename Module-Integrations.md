@@ -30,6 +30,12 @@ Provides a UI interface for compiling Sequences (Sequencer Module) to be automat
 * [https://www.youtube.com/watch?v=5kriFWQHLh0&ab_channel=cespinar](Example Video #1)
 * [https://cdn.discordapp.com/attachments/800019673713606717/1122318272000442438/2023-06-24_20-09-43.mp4](Example Video #2)
 
+<h2>Burble</h2>
+
+[https://codeberg.org/FoxLee/Burble](https://codeberg.org/FoxLee/Burble)
+
+Gives your chat log a cute comic-book inspired makeover. Originally spun off from Fox's 4e Aesthetics, to separate out the "additional chat styles" and make them available for other systems, but still designed for 4e first and foremost.
+
 <h2>Carousel Combat Tracker</h2>
 
 [https://foundryvtt.com/packages/combat-tracker-dock](https://foundryvtt.com/packages/combat-tracker-dock)
@@ -62,7 +68,7 @@ Lets you quickly target counters under Measured Templates for AOE
 
 <h2>Fox's 4e Aesthetics</h2>
 
-[https://github.com/FoxLee/fox-4e-styling](https://github.com/FoxLee/fox-4e-styling)
+[https://codeberg.org/FoxLee/fox-4e-styling](https://codeberg.org/FoxLee/fox-4e-styling)
 
 Made specifically for D&D4e, it restyles almost the entire system to use the same styling as the D&D 4e books.
 
