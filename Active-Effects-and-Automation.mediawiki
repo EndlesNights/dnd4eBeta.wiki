@@ -346,7 +346,7 @@ In this case, there are a few special keys you can use in place of bonus type, t
 | Overrides the final value for the parent property; ignores ''all'' other modifiers, including effects, manually entered bonuses, and <code>ceil</code>/<code>floor</code>.
 |}
 
-These special keys are available for most actor values that can use 4e bonus types—so defences, inititiative, speed, skills, HP and surges, global modifiers, and so forth.
+These special keys are available for most actor values that can use 4e bonus types—so defences, initiative, speed, skills, HP and surges, global modifiers, and so forth.
 
 '''Damage Resistance/Vulnerability:''' Resistances and vulnerabilities do not use typed bonuses, instead using their own <code>res</code> and <code>vuln</code> keys; this means <code>ceil</code> and <code>floor</code> have no effect. However, as a special case, you ''can'' use the <code>absolute</code> key in place of <code>res</code>/<code>vuln</code> to set a single absolute value for a given damage type. This will result in vulnerability if the value is negative, or resistance if the value is positive.
 
@@ -460,7 +460,24 @@ The final part of the key must be a bonus type. Due to Foundry's internal behavi
 
 As per 4e rules, the system will only apply the highest modifier of any given type to a roll or attribute, expect for <code>untyped</code> modifiers; these will always stack, regardless of whether they are positive or negative. Therefore, all penalties should be <code>untyped</code>, to avoid being compared against a non-negative modifier and discarded.
 
-While you must always provide a bonus type, there is no validation against the types specified in the 4e rules; you can use anything you like, with <code>untyped</code> being the only one that's treated any differently from the rest. If you're using Inline Autocomplete, the autocomplete list is populated with a selection of common bonus types for convenience.
+While you must always provide a bonus type, there is no validation against the types specified in the 4e rules; you can use anything you like, with <code>untyped</code> and <code>roll</code> being the only ones that are treated any differently from the rest. If you're using Inline Autocomplete, the autocomplete list is populated with a selection of common bonus types for convenience.
+
+<span id="special-type-roll"></span>
+===== Special Type: Roll =====
+
+The bonus type <code>roll</code> is a special type which allows the creation of dice-based bonus damage. This is usually called &quot;additional&quot; or &quot;extra&quot; damage in rules text; for example, a power might say &quot;your fire powers do an additional 1d6 damage until the end of your next turn&quot;.
+
+This bonus type only works for keys targeting the <code>damage</code> value. The value must be a valid Foundry dice expression—for example:
+
+* <code>1d6</code>
+* <code>1d4+2</code>
+
+Simple variables should work in roll formulae, but try to stay away from complex formulations, as these might be unpredictable in practice.
+
+For a typed damage roll, you can also append one or more damage types, such as:
+
+* <code>1d6[fire]</code>
+* <code>1d6[fire,radiant]</code>
 
 <span id="example-modifiers"></span>
 === Example Modifiers ===
