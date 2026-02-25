@@ -10,7 +10,7 @@ The system owner is known as EndlesNights and there are several others who contr
 
 <span id="where-can-i-get-help"></span>
 == Where can I get help? ==
-
+=== 4e Discord ===
 The best place by far is the 4e Discord server here: https://discord.com/invite/hhVXjtJ
 
 Head to the '''<code>Virtual Tabletops</code>''' Channel. This is a channel for all VTT's playing 4e—so you may see stuff related to Roll20 or MapTool. Most of the system authors and many people who have done fantastic integrations hang out there.
@@ -19,8 +19,10 @@ Head to the '''<code>Virtual Tabletops</code>''' Channel. This is a channel for 
 
 Even if it does, by all means say hi, we like hearing about more people playing 4e!
 
+=== Github ===
 You can also raise issues on the project github here: https://github.com/EndlesNights/dnd4eBeta
 
+=== Main Foundry Discord ===
 You can chat and ask questions on the #dnd-other channel on the foundry discord (https://discord.gg/foundryvtt). However, not so many 4e users and players hang out there, you are better off asking on the 4e discord.
 
 ''A reminder that the people who work on the system are volunteers who are doing it in their spare time because they love playing 4E.''
