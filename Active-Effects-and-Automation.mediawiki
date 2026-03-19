@@ -59,7 +59,7 @@ The basics of standard modifiers are:
 * They ''do'' respect the &quot;change mode&quot; setting.
 * They ''do not'' inherently understand 4e stacking rules.
 
-Standard modifiers can affect most of the attributes of your character, and you can use the &quot;change mode&quot; setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#bonus-typing Bonus Typing} and [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#change-mode-and-priority Change Mode and Priority] are discussed in more detail below.
+Standard modifiers can affect most of the attributes of your character, and you can use the &quot;change mode&quot; setting to determine how they should (or should not) stack. However, they have no inherent awareness of 4e's bonus typing; they just apply according to their change mode. To compensate for this, the 4e system provides bonus types appended to most available attribute keys, denoted by <code>​[bonustype]</code> in the table. [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#bonus-typing Bonus Typing] and [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#change-mode-and-priority Change Mode and Priority] are discussed in more detail below.
 
 Note that keys are case-sensitive; if a key is not working as expected, check that your capitalisation matches the table.
 
