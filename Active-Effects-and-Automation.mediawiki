@@ -25,6 +25,8 @@ You can see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-
 <span id="solidified-variables"></span>
 ==== Solidified Variables ====
 
+'''⚠️ This information is only relevant to system versions lower than 0.8. After v0.8, solidify is unnecessary; variables will always use the source actor by default.'''
+
 Note that variables always refer to the actor ''to which the effect is currently applied''. For effects that are applied by one actor to another (for example, a cleric who grants another character a bonus equal to their wisdom modifier) you might need to reference a variable on the originating character instead.
 
 For effects like this, you can use the <code>solidify</code> wrapper to tell the system that the variable needs to be replaced ''before'' the receiving actor gets the effect, so it retains the value from the originating actor.
