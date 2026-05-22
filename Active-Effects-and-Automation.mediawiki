@@ -1222,3 +1222,19 @@ When automation is on, the system will collect all the instances of ongoing dama
 ==== Automation Visibility ====
 
 For groups who prefer to obfuscate game information, the game can also be configured to make ongoing damage reports/reminders private for the controlling player. This is a game-wide setting (for obvious reasons!) but the GM can choose between making it public for all creatures, private for all creatures, or public for PCs only (private for NPCs).
+== Rich Descriptions (v0.8+) ==
+Prior to system version 0.8, Active Effect descriptions could not use the formulae and variables that most descriptive text can. However, in v8.0 we have added a specific "enricher" for this field, which you can use to reference things like name of the target, or the origin character. This was lifted with gratitude from [https://foundryvtt.com/packages/draw-steel the Draw Steel system], and the info below is adapted from their wiki.
+
+The `[[lookup]]` enricher allows dynamic display of actor, item, and effect data as plain text. It supports both text and numerical values, and uses roll data syntax.
+
+Examples:
+
+`[​[lookup @name]]` Prints the actor's name.
+`[​[lookup @name]]{This character}` Prints the actor's name, with a fallback to "This Character" if the lookup fails to evaluate for some reason.
+`[​[lookup @item.name]]` Prints the item's name (Requires the context of an item or an effect on an item, e.g. the description)
+`[​[lookup @effect.name]]` Prints the effect's name (Requires the context of an Active Effect, e.g. the description)
+`[​[lookup @name lowercase]]` Prints the actor's name, but lowercase. Valid options are `capitalize`, `lowercase`, and `uppercase`.
+`[​[lookup @name style=uppercase]]` The style property can be defined explicitly.
+`[​[lookup @dexMod+3 evaluate]]` Evaluates the lookup value as a formula. Non-deterministic values like dice are treated as 0.
+`[​[lookup formula=@dexMod+3 evaluate=true]]` The formula and evaluate parameters can be defined explicitly.
+`[​[lookup formula="@dexMod + 3" evaluate=true]]` You must use quotes for formulae with spaces
