@@ -1,4 +1,5 @@
-In v0.8.0 we have added system-specific enrichers that will work in many text fields in the game—including powers and item descriptions, effect descriptions—as well as typed directly into chat messages. This was lifted with gratitude from [https://foundryvtt.com/packages/draw-steel the Draw Steel system], and the info here is adapted from their wiki.
+'''[v0.8.0+]'''<br />
+As of version 0.8.0, 4e includes system-specific enrichers that will work in many text fields in the game—including powers and item descriptions, effect descriptions—as well as typed directly into chat messages. The basis of this system was lifted with gratitude from [https://foundryvtt.com/packages/draw-steel the Draw Steel system], and some of the info here is adapted from their wiki.
 
 == Lookup ==
 The <code>[[lookup]]</code> enricher allows dynamic display of actor, item, and effect data as plain text, as well as allow. It supports both text and numerical values, and uses roll data syntax. This works much the same as the existing use of <code>[[@variables]]</code> in fields like power descriptions, but with some additional parameters and functionality. It can also be used in some areas where variables don't work, such as effect descriptions.
