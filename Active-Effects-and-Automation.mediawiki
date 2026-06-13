@@ -22,6 +22,17 @@ Modifiers in an Active Effect can use mathematical formulae to calculate their v
 
 You can see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae Character Variables for Use in Formulae] for a list of useful variables. Modifiers can also set or reference custom <code>@variables</code>, allowing the adventurous to create even more complex effects.
 
+<span id="scale-function"></span>
+==== Scale Function ====
+
+The <code>scale()</code> function is used to create common 4e pattern of 1 per five character levels, optionally offset by a given value. Usage is as below:
+
+<code>scale(@lvl, offset)</code>
+
+To get the default scale, replace <code>offset</code> with 1. To start the scale at a higher level, increase the value accordingly (eg. using <code>4</code> returns 1 at level 4, 2 at level 9, etc).
+
+Note that this replaces the <code>@scale</code> variable used in earlier system versions.
+
 <span id="solidified-variables"></span>
 ==== Solidified Variables ====
 
