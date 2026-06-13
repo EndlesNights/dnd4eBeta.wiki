@@ -1,0 +1,37 @@
+In v0.8.0 we have added system-specific enrichers that will work in many text fields in the game—including powers and item descriptions, effect descriptions—as well as typed directly into chat messages. This was lifted with gratitude from [https://foundryvtt.com/packages/draw-steel the Draw Steel system], and the info here is adapted from their wiki.
+
+== Lookup ==
+The <code>[[lookup]]</code> enricher allows dynamic display of actor, item, and effect data as plain text, as well as allow. It supports both text and numerical values, and uses roll data syntax. This works much the same as the existing use of <code>[[@variables]]</code> in fields like power descriptions, but with some additional parameters and functionality. It can also be used in some areas where variables don't work, such as effect descriptions.
+
+=== Examples ===
+
+* <code>[​[lookup @name]]</code> Prints the actor's name.
+* <code>[​[lookup @name]]{This character}</code> Prints the actor's name, with a fallback to "This Character" if the lookup fails to evaluate for some reason.
+* <code>[​[lookup @item.name]]</code> Prints the item's name (Requires the context of an item or an effect on an item, e.g. the description)
+* <code>[​[lookup @effect.name]]</code> Prints the effect's name (Requires the context of an Active Effect, e.g. the description)
+* <code>[​[lookup @name lowercase]]</code> Prints the actor's name, but lowercase. Valid options are `capitalize`, `lowercase`, and `uppercase`.
+* <code>[​[lookup @name style=uppercase]]</code> The style property can be defined explicitly.
+* <code>[​[lookup @dexMod+3 evaluate]]</code> Evaluates the lookup value as a formula. Non-deterministic values like dice are treated as 0.
+* <code>[​[lookup formula=@dexMod+3 evaluate=true]]</code> The formula and evaluate parameters can be defined explicitly.
+* <code>[​[lookup formula="@dexMod + 3" evaluate=true]]</code> You must use quotes for formulae with spaces
+
+== Roll Prompts ==
+The <code>[[/skill]]</code> and <code>[[/ability]]</code> enrichers allow you to prompt a skill or ability check directly from the text.
+
+Skills and abilities can use their abbreviations or their full names (non case-sensitive):<br />
+<code>[[/skill ath]]</code><br />
+<code>[[/ability Dexterity]]</code><br />
+
+Multiple skills or abilities can be passed in, separated by spaces:<br />
+<code>[[/skill arc rel]]</code>
+
+or identified explicitly and separated by slashes:<br />
+<code>[[/ability ability=str/dex]]</code>
+
+A DC can be passed in, either as a bare number or identified explicitly:<br />
+<code>[[/skill his 10]]</code><br />
+<code>[[/ability strength dc=15]]</code>
+
+Format can be long or short (must be identified explicitly, but defaults to short if not specified):<br />
+<code>[[/ability int]]</code> produces "Intelligence"<br />
+<code>[[/skill dun format=long]]</code> produces "Dungeoneering check"
