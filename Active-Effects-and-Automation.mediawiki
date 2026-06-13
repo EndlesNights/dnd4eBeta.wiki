@@ -1225,18 +1225,4 @@ When automation is on, the system will collect all the instances of ongoing dama
 
 For groups who prefer to obfuscate game information, the game can also be configured to make ongoing damage reports/reminders private for the controlling player. This is a game-wide setting (for obvious reasons!) but the GM can choose between making it public for all creatures, private for all creatures, or public for PCs only (private for NPCs).
 == Rich Descriptions (v0.8+) ==
-Prior to system version 0.8, Active Effect descriptions could not use the formulae and variables that most descriptive text can. However, in v8.0 we have added a specific "enricher" for this field, which you can use to reference things like name of the target, or the origin character. This was lifted with gratitude from [https://foundryvtt.com/packages/draw-steel the Draw Steel system], and the info below is adapted from their wiki.
-
-The <code>[[lookup]]</code> enricher allows dynamic display of actor, item, and effect data as plain text. It supports both text and numerical values, and uses roll data syntax.
-
-=== Examples ===
-
-* <code>[​[lookup @name]]</code> Prints the actor's name.
-* <code>[​[lookup @name]]{This character}</code> Prints the actor's name, with a fallback to "This Character" if the lookup fails to evaluate for some reason.
-* <code>[​[lookup @item.name]]</code> Prints the item's name (Requires the context of an item or an effect on an item, e.g. the description)
-* <code>[​[lookup @effect.name]]</code> Prints the effect's name (Requires the context of an Active Effect, e.g. the description)
-* <code>[​[lookup @name lowercase]]</code> Prints the actor's name, but lowercase. Valid options are `capitalize`, `lowercase`, and `uppercase`.
-* <code>[​[lookup @name style=uppercase]]</code> The style property can be defined explicitly.
-* <code>[​[lookup @dexMod+3 evaluate]]</code> Evaluates the lookup value as a formula. Non-deterministic values like dice are treated as 0.
-* <code>[​[lookup formula=@dexMod+3 evaluate=true]]</code> The formula and evaluate parameters can be defined explicitly.
-* <code>[​[lookup formula="@dexMod + 3" evaluate=true]]</code> You must use quotes for formulae with spaces
+Prior to system version 0.8, Active Effect descriptions could not use the formulae and variables that most descriptive text can. However, in v0.8.0 we added the new <code>[[lookup]]</code> enricher that you can use with this field. For usage details, please see [https://github.com/EndlesNights/dnd4eBeta/wiki/Text-Enrichers-and-Roll-Prompts Text Enrichers and Roll Prompts].
