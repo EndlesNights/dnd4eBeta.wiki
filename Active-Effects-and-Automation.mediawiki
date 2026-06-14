@@ -1158,7 +1158,7 @@ These attributes work in both the <code>power</code> and <code>effect</code> sco
 == Shared Attribute Keys ==
 These damage type keys are suitable for custom 4e modifiers of any scope, as well as resistance/vulnerability in standard Foundry modifiers.
 
-Note that the <code>damage</code> key has very specific behaviour. When used in resistances it corresponds to Resist All, so it will override any typed resistance/vulnerability with a less significant value. When used as a damage type it counts as &quot;super&quot; damage, that can only be resisted by Resist All. In either case, it '''does not''' correspond to 4e untyped damage, which should instead be classified as </code>physical<code>.
+Note that the <code>damage</code> key has very specific behaviour. When used in resistances it corresponds to Resist All, so it will override any typed resistance/vulnerability with a less significant value. When used as a damage type it counts as &quot;super&quot; damage, that can only be resisted by Resist All. In either case, it '''does not''' correspond to 4e untyped damage, which should instead be classified as <code>physical</code>.
 
 {| class="wikitable" style="width:auto"
 |+ Damage Type
