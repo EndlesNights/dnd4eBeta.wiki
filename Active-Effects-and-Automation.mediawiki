@@ -436,11 +436,12 @@ The four parts of the key are explained more thoroughly below.
 <span id="scope"></span>
 ==== Scope ====
 
-For a custom 4e modifier to work, the first part of the key ''must'' be one of these three values, and must be lowercase. Any other value will prevent the system from recognising the modifier.
+For a custom 4e modifier to work, the first part of the key ''must'' be one of the listed values, and must be lowercase. Any other value will prevent the system from recognising the modifier.
 
 * <code>power</code> will check the attributes of the power used (e.g. keywords, damage types, defence targeted, etc.). Commonly used during attack and damage rolls.
 * <code>weapon</code> will check the attributes of the weapon/implement used (e.g. weapon group, properties etc.). Commonly used during attack and damage rolls.
-* <code>effect</code> will check the attributes of effects (e.g. keywords, status conditons). Commonly used during saving throws.
+* <code>effect</code> will check the attributes of effects (e.g. keywords, status conditions). Commonly used during saving throws.
+* <code>grants</code> will check the attributes of attacks ''against'' the creature, and apply the bonus to the attacker only in the context of that roll. Currently only works with attacks.
 
 <span id="target-value"></span>
 ==== Target Value ====
@@ -468,7 +469,7 @@ As of version 0.6.13, you can chain property values together to create a key wit
 <span id="special-attribute-global"></span>
 ===== Special Attribute: Global =====
 
-The string <code>global</code> can also be used in place of a filter, when you wish to apply the bonus unconditionally within its scope.
+The string <code>global</code> can also be used in place of a filter, when you wish to apply the bonus unconditionally within its scope. This is fairly rare for normal bonuses, but quite common in <code>grants</code> scope, and when using the <code>roll</code> type detailed in the next section.
 
 '''Note that this should not be used for unconditional attack/damage bonus,''' except when <code>roll</code> is the bonus type (see below). Otherwise, global attack and damage modifiers are intended to be handled with standard Foundry effects, by using the built-in Global Modifiers character property (see [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#valid-attributes-and-keys Valid Attributes and Keys]).
 
@@ -529,6 +530,8 @@ This section contains several groups of keywords organised by the scope in which
 
 In addition to these scoped attributes, all custom 4e modifiers can use [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#shared-attribute-keys Shared Damage Type Keys].
 
+Note that the <code>grants</code> scope is a special case, with no specific keys of its own. Instead, it inherits keys from the other scopes that it mimics. Currently this is only attacks, so that effectively translates to keys mentioned in the ''Weapon/Implement'' and ''Power'' sections below, including shared keys (and, of course, <code>global</code>).
+
 <span id="note-weaponimplement-vs.-power-keys"></span>
 ==== Note: Weapon/Implement vs. Power Keys ====
 
@@ -543,7 +546,9 @@ Similarly, because custom 4e modifiers are only applied to attacks and damage ro
 <span id="weaponimplement-attributes"></span>
 ==== Weapon/Implement Attributes ====
 
-The attributes below are unique to the <code>weapon</code> scope. This scope can also use [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#shared-attribute-keys Shared Damage Type Keys].
+The attributes below are specific to the <code>weapon</code> scope. Due to inheritance, most can be used in <code>power</code> scope too (and therefore in <code>grants</code>), with the exceptions noted above.
+
+The <code>weapon</code> scope can also use [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#shared-attribute-keys Shared Damage Type Keys].
 
 {| class="wikitable" style="width:auto;max-width:30em"
 |+ Weapon Group
@@ -713,7 +718,9 @@ The attributes below are unique to the <code>weapon</code> scope. This scope can
 <span id="power-attributes"></span>
 ==== Power Attributes ====
 
-The attributes below are unique to the <code>power</code> scope. This scope can also use [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#shared-keyword-attributes Shared Keyword Attributes] and [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#shared-attribute-keys Shared Damage Type Keys].
+The attributes below are specific to the <code>power</code> scope.
+
+This <code>power</code> can also use [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#shared-keyword-attributes Shared Keyword Attributes] and [https://github.com/EndlesNights/dnd4eBeta/wiki/Active-Effects-and-Automation#shared-attribute-keys Shared Damage Type Keys].
 
 {| class="wikitable" style="width:auto;max-width:30em"
 |+ Required Tool
