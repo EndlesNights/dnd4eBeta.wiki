@@ -1,6 +1,6 @@
 As of version 0.8.0, 4e includes system-specific enrichers that will work in many text fields in the game—including powers and item descriptions, effect descriptions—as well as typed directly into chat messages. The basis of this system was lifted with gratitude from [https://foundryvtt.com/packages/draw-steel the Draw Steel system], and some of the info here is adapted from their wiki.
 
-''⚠️'''Beware of using copy-and-pasting the examples here!''' Since the markdown here overlaps with enricher syntax, we have had to insert invisible characters to preserve the source code display. If you must copy and paste the examples, be sure to delete and replace the square brackets.''
+''⚠️'''Beware of copy-and-pasting the examples here!''' Since the markdown here overlaps with enricher syntax, we have had to insert invisible characters to preserve the source code display. If you must copy and paste the examples, be sure to delete and replace the square brackets.''
 
 == Lookup ==
 '''Basic Usage:''' <code>[[lookup @variableName]]</code>
