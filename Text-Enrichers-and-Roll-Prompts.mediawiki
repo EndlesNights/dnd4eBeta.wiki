@@ -55,6 +55,7 @@ Creates a link to make a damage or healing roll using the specified formula.
 ==== Detailed Usage ====
 * In addition to static numbers, the formula can include mathematical and dice expressions:<br /> <code>[[/attack formula=2d6]].</code>
 * In the context of an item's description, the item's rollData can also be used:<br /> <code>[[/damage formula=@powBase]]</code><br />
+* You can optionally specify a formula for critical damage. This follows the same rules as the base formula:<br /><code>[​[/damage formula=2d6 critFormula=12]]</code>
 * Damage can be typed in several ways. Damage types can be given explicitly as a comma separated list within quotes:<br /> <code>[[/damage formula=1d4 damageType="fire, necrotic"]]</code><br />...or damage types can simply be given separated by spaces:<br /> <code>[[/damage formula=1d8 cold radiant]]</code><br />
 * Valid "damage" types for healing are <code>healing</code> and <code>temphp</code>
 * A custom label can be provided in curly braces:<br /> <code>[[/damage formula=5]]{My Cool Damage}</code><br />
