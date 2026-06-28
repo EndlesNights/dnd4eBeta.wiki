@@ -470,7 +470,7 @@ As of version 0.6.13, you can chain property values together to create a key wit
 
 <span id="or-conditions"></span>
 ====== "OR" Conditions ====== 
-As of version 0.8.6, you can also specify a group of properties where only one must match, instead of all (e.g. "thunder or lightning damage"). Previously this would require you to create multiple separate modifiers, which worked fine with typed bonuses, but wasn't possible with untyped bonuses or penalties.
+As of version 0.8.7, you can also specify a group of properties where only one must match, instead of all (e.g. "thunder or lightning damage"). Previously this would require you to create multiple separate modifiers, which worked fine with typed bonuses, but wasn't possible with untyped bonuses or penalties.
 
 To create an "or" compound, chain two or more grouped properties together with a comma. You can also create multiple "OR" groups, and mix them with "AND" conditions as necessary:
 
