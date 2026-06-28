@@ -464,7 +464,21 @@ Note that the string must be the system's internal key, not the localised name. 
 <span id="compound-conditions"></span>
 ===== Compound Conditions =====
 
+<span id="and-conditions"></span>
+====== "AND" Conditions ======
 As of version 0.6.13, you can chain property values together to create a key with more than one condition (e.g. &quot;all weapons with which you are proficient&quot;). To do this, just repeat the <code>.[Filter]</code> fragment as many times as you need, including the period each time. You must still specify all other parts of the key.
+
+<span id="or-conditions"></span>
+====== "OR" Conditions ====== 
+As of version 0.8.6, you can also specify a group of properties where only one must match, instead of all (e.g. "thunder or lightning damage"). Previously this would require you to create multiple separate modifiers, which worked fine with typed bonuses, but wasn't possible with untyped bonuses or penalties.
+
+To create an "or" compound, chain two or more grouped properties together with a comma. You can also create multiple "OR" groups, and mix them with "AND" conditions as necessary:
+
+* <code>power.damage.thunder,lightning.untyped</code>
+* <code>power.damage.thunder,lightning.weapon.untyped</code>
+* <code>power.damage.thunder,lightning.weapon.hammer,mace.untyped</code>
+
+Note that each "OR" group is evaluated separately; you can't have an "AND" compound work inside an "OR" compound. In other words, you can create an effect for "lightning or thunder, plus hammer or mace", but you cannot create "lightning plus hammer, or thunder plus mace". We're not aware of any existing powers that would require such a combination, but if you're planning to model some weird homebrew, please keep this in mind!
 
 <span id="special-attribute-global"></span>
 ===== Special Attribute: Global =====
@@ -713,6 +727,10 @@ The <code>weapon</code> scope can also use [https://github.com/EndlesNights/dnd4
 | <code>spc</code>
 | Special
 | Matches anything with the &quot;special&quot; tag
+|-
+| <code>self</code>
+| This weapon/​implement
+| Matches ONLY the specific weapon/​​implement to which the effect is attached; prevents the effect from applying to attacks using other equipped weapons or implements.
 |}
 
 <span id="power-attributes"></span>
