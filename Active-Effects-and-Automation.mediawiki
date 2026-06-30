@@ -731,6 +731,10 @@ The <code>weapon</code> scope can also use [https://github.com/EndlesNights/dnd4
 | <code>self</code>
 | This weapon/​implement
 | Matches ONLY the specific weapon/​​implement to which the effect is attached; prevents the effect from applying to attacks using other equipped weapons or implements.
+|-
+| <code>[id]</code>
+| Weapon/Implement Identifier
+| Matches the user-defined identifier of a specific weapon or implement. <code>[id]</code> must be the exact value specified in the item's Source configuration (e.g. <code>longsword</code>, <code>radiant-longsword-1</code>, etc.)
 |}
 
 <span id="power-attributes"></span>
@@ -830,6 +834,10 @@ This <code>power</code> can also use [https://github.com/EndlesNights/dnd4eBeta/
 | <code>uses[Abl]</code>
 | Uses ability score
 | Attack uses the specified ability score. Possible <code>[Abl]</code> values are <code>Str</code>, <code>Dex</code>, <code>Con</code>, <code>Int</code>, <code>Wis</code>, or <code>Cha</code>.
+|-
+| <code>[id]</code>
+| Power Identifier
+| Matches the user-defined identifier of a specific power. <code>[id]</code> must be the exact value specified in the power's Source configuration (e.g. <code>vicious-mockery</code>, <code>blood-of-the-mighty</code>, etc.)
 |}
 
 <span id="effect-attributes"></span>
@@ -1036,7 +1044,7 @@ The attributes available for effect scope include the entire system-defined cond
 |}
 
 <span id="shared-keyword-attributes"></span>
-==== Shared Keyword Attributes ====
+==== Power/Effect Keywords ====
 
 These attributes work in both the <code>power</code> and <code>effect</code> scopes.
 
@@ -1180,7 +1188,7 @@ These attributes work in both the <code>power</code> and <code>effect</code> sco
 | Zone
 |}
 
-== Shared Attribute Keys ==
+== Shared Damage Type Keys ==
 These damage type keys are suitable for custom 4e modifiers of any scope, as well as resistance/vulnerability in standard Foundry modifiers.
 
 Note that the <code>damage</code> key has very specific behaviour. When used in resistances it corresponds to Resist All, so it will override any typed resistance/vulnerability with a less significant value. When used as a damage type it counts as &quot;super&quot; damage, that can only be resisted by Resist All. In either case, it '''does not''' correspond to 4e untyped damage, which should instead be classified as <code>physical</code>.
