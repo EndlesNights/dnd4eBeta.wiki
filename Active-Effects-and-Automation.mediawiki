@@ -27,7 +27,7 @@ You can see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-
 
 The <code>scale()</code> function is used to create common 4e pattern of 1 per five character levels, optionally offset by a given value. Usage is as below:
 
-<code>scale(@lvl, offset)</code>
+<code>scale(@lv, offset)</code>
 
 To get the default scale, replace <code>offset</code> with 1. To start the scale at a higher level, increase the value accordingly (eg. using <code>4</code> returns 1 at level 4, 2 at level 9, etc).
 
