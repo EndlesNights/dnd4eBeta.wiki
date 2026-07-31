@@ -45,11 +45,13 @@ For effects like this, you can use the <code>solidify</code> wrapper to tell the
 To use solidify, just wrap an existing variable like so: <code>$solidify(@variableName)</code>.
 
 <span id="conditional-effects"></span>
-=== Conditional Effects ===
+==== Conditional Effects ====
 
 Sometimes you might want to create a temporary or passive effect that only grants its modifiers under certain conditions. This option unfortunately isn't available in the system, without using macros or specialised modules.
 
 However, there is a viable workaround for one common use case, a numerical modifier that is only active while the creature is bloodied. To achieve this, you can multiply the desired value by the <code>@bloodied</code> variable; this will result in the original value while the character is bloodied, but a 0 value otherwise.
+
+<span id="effect-expiry"></span>
 === Effect Expiry ===
 By default, Active Effects are permanent, like you would typically use for a feat benefit or equipment property. However, the system also allows for temporary Active Effects, such as you would apply with a power or ritual. To make an effect temporary, go to the "Activation" tab and select a Duration Type and/or Duration Action. This will cause the system to end the effect automatically when the specified condition occurs.
 
