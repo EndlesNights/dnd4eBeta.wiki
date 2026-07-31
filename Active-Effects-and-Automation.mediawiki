@@ -50,6 +50,38 @@ To use solidify, just wrap an existing variable like so: <code>$solidify(@variab
 Sometimes you might want to create a temporary or passive effect that only grants its modifiers under certain conditions. This option unfortunately isn't available in the system, without using macros or specialised modules.
 
 However, there is a viable workaround for one common use case, a numerical modifier that is only active while the creature is bloodied. To achieve this, you can multiply the desired value by the <code>@bloodied</code> variable; this will result in the original value while the character is bloodied, but a 0 value otherwise.
+=== Effect Expiry ===
+By default, Active Effects are permanent, like you would typically use for a feat benefit or equipment property. However, the system also allows for temporary Active Effects, such as you would apply with a power or ritual. To make an effect temporary, go to the "Activation" tab and select a Duration Type and/or Duration Action. This will cause the system to end the effect automatically when the specified condition occurs.
+
+'''Duration Type''' sets a time-based expiry condition, like the common "End of Your Next Turn". It includes the Foundry core options, as well as a variety of system-specific options. The full list is:
+* End of Target's Next Turn
+* End of User's Next Turn
+* End of Current Turn
+* Start of Target's Next Turn
+* Start of User's Next Turn
+* Save Ends
+* End of Encounter
+* End of Day
+* Custom Duration
+
+If you set "Custom Duration", you will be able to specify an exact number of rounds/turns, or real time units like seconds. Note that if you use real time units, the effect will not expire automatically, as the system does not track this sort of time.
+
+'''Duration Action''' (added in 0.8.12) lets you select a specific game action as an expiry condition, to model triggers like "Your Next Attack". The full list is:
+* Next attack roll made (triggers when the roll is placed, for each enemy)
+* Next damage roll made (triggers when the roll is placed)
+* Next skill/ability check (triggers when the roll is placed)
+* Next saving throw (triggers when the roll is placed)
+* Next death save (triggers when the roll is placed)
+* Next heal granted (triggers when the roll is placed)
+* Next time attacked (triggers after the attack roll, along with on-hit-or-miss effects)
+* Next time hit (triggers after the attack roll, along with on-hit effects)
+* Next time missed (triggers after the attack roll, along with on-miss effects)
+* Next damage taken (triggers whenever applyDamage is processed by the actor, if HP/temp HP are lost)
+* Next healing received (triggers whenever applyDamage is processed by the actor, if HP are gained)
+
+You can select only a Duration Action, or only a Duration Type, and leave the other blank. You can also use both, combining them to create common expiry conditions like "your next attack before the end of your next turn".
+=== Rich Descriptions ===
+Prior to system version 0.8, Active Effect descriptions could not use the formulae and variables that most descriptive text can. However, in v0.8.0 we added the new <code>[[lookup]]</code> enricher that you can use with this field. For usage details, please see [https://github.com/EndlesNights/dnd4eBeta/wiki/Text-Enrichers-and-Roll-Prompts Text Enrichers and Roll Prompts].
 
 <span id="standard-versus-custom-4e-modifiers"></span>
 === &quot;Standard&quot; Versus &quot;Custom 4e&quot; Modifiers ===
@@ -1268,5 +1300,3 @@ When automation is on, the system will collect all the instances of ongoing dama
 ==== Automation Visibility ====
 
 For groups who prefer to obfuscate game information, the game can also be configured to make ongoing damage reports/reminders private for the controlling player. This is a game-wide setting (for obvious reasons!) but the GM can choose between making it public for all creatures, private for all creatures, or public for PCs only (private for NPCs).
-== Rich Descriptions (v0.8+) ==
-Prior to system version 0.8, Active Effect descriptions could not use the formulae and variables that most descriptive text can. However, in v0.8.0 we added the new <code>[[lookup]]</code> enricher that you can use with this field. For usage details, please see [https://github.com/EndlesNights/dnd4eBeta/wiki/Text-Enrichers-and-Roll-Prompts Text Enrichers and Roll Prompts].
