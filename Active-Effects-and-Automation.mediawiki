@@ -1291,7 +1291,7 @@ If you want to create a regeneration effect, just select <code>[Regeneration]</c
 <span id="config-tips"></span>
 ==== Config Tips ====
 
-* The &quot;value&quot; field accepts <code>@variables</code>, the same as modifier effects (see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae Character Variables for Use in Formulae]). Don't forget to <code>$solidify()</code> any variables that need to refer to the source actor!
+* The &quot;value&quot; field accepts <code>@variables</code>, the same as modifier effects (see [https://github.com/EndlesNights/dnd4eBeta/wiki/Character-Variables-for-Use-in-Formulae Character Variables for Use in Formulae]).
 * You can select multiple damage types from the list. This creates ''one'' ongoing damage instance with ''multiple damage types''. If you need two ongoing damage instances, each with a different type, you should instead add a second damage entry to the list.
 ** Regen is incompatible with other damage types, for obvious reasons. If you select multiple types including Regeneration, Regen will take precedence.
 
